@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prediksi Bola 7 Liga</title>
+<meta name="description" content="Aplikasi prediksi sepak bola berbahasa Indonesia untuk tujuh kompetisi: liga Inggris, Italia, Jerman, Prancis, Indonesia, Liga Champions, dan Liga Eropa. Tiap laga punya analisis tim, peluang menang-seri-kalah, skor, over/under, perbandingan odds, dan peringatan odds janggal. Simulasi tanpa uang mencatat pilihan aplikasi sebelum laga, lalu menghitung akurasi dan untung-ruginya. Tampilan lapangan hijau yang terbagi sesuai peluang; football match predictor, Poisson calculator, paper betting tracker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1a13);--ink:light-dark(#10231a,#eaf4ee);--mut:light-dark(#4c6156,#a3b8ac);--line:light-dark(#cfdcd4,#2b4035);--soft:light-dark(#eaf4ee,#15291e);--pitch:#0b6b3a;--home:#0b6b3a;--draw:#3a6b2a;--away:#12436b;--acc:light-dark(#c93a12,#ff8a66);--onacc:light-dark(#fff,#2a0d04)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:32px}h3{font-size:22px}p{margin:0;max-width:68ch}
+.wrap{max-width:1240px;margin:auto;padding:0 16px}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);padding:8px 14px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.go{background:var(--acc);color:var(--onacc);border-color:transparent;font-weight:700}
+input{min-height:44px;width:100%;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 10px}
+.mut{color:var(--mut);font-size:14px}.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}@media(max-width:600px){table{font-size:14px}th{font-size:13px}th,td{padding:8px 4px}}th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}th{font-size:14px;color:var(--mut);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--pitch);color:#fff;padding:18px 0 0}
+.hero h1{font-size:clamp(32px,5vw,46px)}
+.lg{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.lg button{background:transparent;color:#fff;border-color:#ffffff80}.lg button[aria-pressed=true]{background:#fff;color:#0b4a2a;font-weight:700}
+.field{position:relative;border:3px solid #fff;border-bottom:0;overflow:hidden}
+.teams{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:end;padding:18px}
+.teams label{font-size:14px;font-weight:600}.teams select{display:block;width:100%;min-height:52px;background:#fff;color:#10231a;border:0;border-radius:6px;padding:6px 8px;font-weight:700;color-scheme:light}
+.swap{background:#fff;color:#10231a;border:0;min-height:52px}
+.zones{display:flex;height:270px;position:relative;border-top:3px solid #fff}
+.z{flex-basis:0;min-width:84px;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;transition:flex-grow .35s;border-right:3px solid #fff}.z:last-child{border:0;text-align:right}.z:nth-child(2){text-align:center}
+.z .num{font-size:clamp(34px,6.5vw,68px)}.z span{font-size:14px;font-weight:600;line-height:1.2}
+.score{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:132px;height:132px;border-radius:50%;border:3px solid #fff;background:#083f24;display:grid;place-content:center;text-align:center;z-index:2}
+.score .num{font-size:46px}.score small{font-size:13px;line-height:1.2}
+@media(max-width:600px){.teams{padding:12px;gap:8px}.teams select{font-size:16px}.swap{padding:6px 10px}}
+.fxh{display:flex;justify-content:space-between;align-items:end;gap:12px}.fxh h2{font-size:26px}.fxh p{font-size:14px;margin-top:4px}
+.nav{display:flex;gap:6px;flex:none}.nav button{background:transparent;color:#fff;border-color:#ffffff80;min-width:44px}
+.fx{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px 0 16px;padding:3px 3px 10px;scrollbar-color:#ffffff80 transparent}
+.fx button{flex:0 0 226px;display:flex;flex-direction:column;align-items:stretch;scroll-snap-align:start;text-align:left;background:#083f24;color:#fff;border:2px solid transparent;padding:10px 12px;line-height:1.3}.fx button[aria-pressed=true]{background:#fff;color:#10231a}
+.fx small{display:block;font-size:13px}.fx b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx .ob{align-self:flex-start;margin-top:5px;padding:1px 8px;border-radius:4px;background:#ffd9cc;color:#6b1c06;font-weight:700}.fx .kf{margin-top:3px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fx i{display:flex;height:8px;margin:8px 0 5px;gap:2px}.fx u{background:#5cc88d}.fx u+u{background:#b9c98a}.fx u+u+u{background:#7fb2e0}.fx [aria-pressed=true] u{background:#0b6b3a}.fx [aria-pressed=true] u+u{background:#8a9a4a}.fx [aria-pressed=true] u+u+u{background:#12436b}
+</style>
+<header class="hero"><div class="wrap">
+<h1>Prediksi Bola 7 Liga</h1>
+<div class="lg" id="lg" role="group" aria-label="Pilih liga"></div>
+<div class="fxh"><div><h2 id="fxt">Jadwal terdekat</h2><p id="fxs" role="status">Memuat jadwal…</p></div><div class="nav"><button id="pv" aria-label="Jadwal sebelumnya">←</button><button id="nx" aria-label="Jadwal berikutnya">→</button></div></div>
+<p style="margin-top:8px"><a href="#simulasi" style="color:#fff;display:inline-block;padding:8px 0">Lihat hasil simulasi tanpa uang</a></p>
+<div class="fx" id="fx" tabindex="0" aria-label="Daftar pertandingan"></div>
+<div class="field">
+<div class="teams"><label>Tuan rumah<select id="home"></select></label><button class="swap" id="swap" aria-label="Tukar tuan rumah dan tamu">⇄</button><label>Tamu<select id="away"></select></label></div>
+<div class="zones" id="zones" aria-live="polite"></div>
+</div></div></header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;padding-block:32px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.q{padding:16px 0;border-bottom:1px solid var(--line)}.q>b{display:block;font-size:17px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}.row>span{font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.op{display:flex;flex-wrap:wrap;gap:6px}.op button{font-size:15px;padding:6px 12px}.op button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr);gap:4px}}
+.eff{background:var(--soft);padding:14px;margin:14px 0;border-radius:6px}
+.bar{display:grid;grid-template-columns:118px minmax(0,1fr) 48px;gap:10px;align-items:center;margin:9px 0}.bar i{display:block;height:20px;background:var(--soft)}.bar i u{display:block;height:100%;background:light-dark(#0b6b3a,#36a56b)}.bar b{text-align:right}
+
+.mx{display:grid;grid-template-columns:30px repeat(6,minmax(0,1fr));gap:3px;text-align:center;font-size:14px;margin:10px 0}.mx div{padding:9px 0}.mx .top{outline:3px solid var(--acc);font-weight:700}
+.side section{margin-bottom:34px}@media(min-width:861px){.side{position:sticky;top:16px}}
+</style>
+<main>
+<style>
+.an{padding-top:32px}.an .sum{margin:8px 0 14px;font-size:17px}
+.ar{display:grid;grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.ar>div>b{display:block;font-size:16px}.ar>:last-child{text-align:right}.ar.hd{border:0;padding:4px 0;font:700 22px/1.1 "Barlow Condensed",Impact,sans-serif}
+.md{text-align:center}.md h3{font-size:19px}.md small{font-size:13px;color:var(--mut)}
+.sh{display:block;position:relative;height:10px;background:var(--soft);margin:8px 0 4px}.sh::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink)}
+.sh u{position:absolute;top:0;bottom:0}.sh .l{right:50%;background:light-dark(#0b6b3a,#36a56b)}.sh .r{left:50%;background:light-dark(#12436b,#7fb2e0)}
+.fm{display:flex;gap:4px;margin-bottom:4px}.ar>:last-child .fm{justify-content:flex-end}.fm i{font-style:normal;font-weight:700;font-size:14px;width:26px;height:26px;display:grid;place-items:center;border-radius:4px;border:2px solid var(--line)}
+.fm .W{background:#0b6b3a;border-color:#0b6b3a;color:#fff}.fm .L{background:light-dark(#b3300e,#ff8a66);border-color:transparent;color:var(--onacc)}
+@media(max-width:760px){.ar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}.ar .md{grid-column:1/-1;grid-row:1}.ar.hd span{display:none}.sh{max-width:260px;margin-inline:auto}}
+</style>
+<section class="wrap an" id="an" aria-label="Analisis laga"></section>
+<div class="wrap two">
+<section>
+<div class="head"><h2>Pertanyaan analisis</h2><button id="reset">Kosongkan jawaban</button></div>
+<p class="mut" style="margin-top:6px">Untuk hal yang Anda tahu lebih baik daripada data di atas. Jawaban Anda menggantikan hitungan otomatis untuk hal yang sama. Tekan lagi untuk membatalkan.</p>
+<div class="eff" id="eff"></div>
+<div id="qs"></div>
+</section>
+<div class="side">
+<section><h2>Pasar lain</h2><div id="mk"></div></section>
+<section><h2>Peluang skor tepat</h2><p class="mut">Baris: gol tuan rumah. Kolom: gol tamu. Angka dalam persen.</p><div class="mx" id="mx"></div><p id="tops"></p></section>
+<section><h2>Dasar hitungan</h2><div id="base"></div></section>
+</div>
+</div>
+
+<style>
+.band{background:var(--soft);padding:32px 0}.od{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}.od label{font-size:14px;font-weight:600}
+@media(max-width:700px){.od{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.chk input{width:22px;min-height:22px;height:22px;flex:none;margin:2px 0;accent-color:var(--acc)}
+.warn{border:2px solid var(--acc);border-radius:6px;padding:14px;margin-top:16px}
+</style>
+<style>
+.ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:14px 0}.ol>div{border-top:3px solid var(--ink);padding-top:10px}.ol span{display:block;font-weight:600}.ol .num{font-size:40px;margin:4px 0}.ol p{font-size:15px;margin-top:8px}
+.tg{display:inline-block;font-size:14px;padding:2px 9px;border-radius:4px;border:1px solid var(--mut)}.t1{background:var(--ink);color:var(--bg)}.t2{background:var(--acc);color:var(--onacc);border-color:transparent}
+.ln{margin-top:10px}#ow{margin-top:8px}.tr{margin:18px 0 36px;padding-left:20px;max-width:72ch}.tr li{margin-top:6px}
+@media(max-width:700px){.ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band"><div class="wrap">
+<h2>Peringatan odds</h2>
+<div id="ow"></div>
+<h3 style="margin-top:22px">Cara odds dipakai untuk memancing pemain</h3>
+<ul class="tr" style="margin-top:4px"><li>Taruhan gabungan (parlay) melipatgandakan potongan bandar di setiap laga, walau bayarannya terlihat besar.</li><li>Bonus dan "odds spesial" sering punya syarat putaran yang membuat uangnya sulit ditarik.</li><li>Odds yang turun tajam menjelang laga bisa berarti ada kabar tim, bukan ajakan untuk cepat ikut memasang.</li><li>Tidak ada peringatan bukan berarti aman dipasang. Potongan bandar tetap ada di setiap odds.</li></ul>
+<h2>Bandingkan dengan peluang lain</h2>
+<p style="margin-top:6px">Untuk sebagian laga, peluang dari penyedia data olahraga sudah terisi sebagai pembanding. Anda juga bisa memasukkan odds desimal sendiri; margin bandar dibuang dulu.</p>
+<div class="od" id="od"></div><div id="uw" style="margin-bottom:16px" aria-live="polite"></div><div id="cmp"></div>
+</div></div>
+
+<div class="wrap two">
+<section class="chk"><h2>Sebelum memutuskan</h2><div id="ck"></div><p id="ckr" style="margin-top:12px;font-weight:600"></p></section>
+<section><h2>Batas aplikasi ini</h2>
+<p style="margin-top:10px">Model memakai rata-rata gol, catatan kandang dan tandang, nilai skuad, absen, form, istirahat, dan suasana tim. Ia tidak melihat susunan pemain resmi, xG, intensitas pressing, atau kekuatan lawan yang sudah dihadapi. Bobotnya sengaja kecil dan belum diuji pada hasil laga musim-musim lalu.</p>
+<p style="margin-top:10px">Di Liga Champions dan Liga Eropa datanya baru 6 laga per tim dengan lawan yang berbeda-beda, jadi hasilnya jauh lebih kasar.</p>
+<div class="warn"><b>Taruhan bola dilarang hukum di Indonesia.</b> Tidak ada model yang menjamin menang, dan margin bandar membuat kebanyakan petaruh rugi dalam jangka panjang. Kalau taruhan mulai mengganggu uang, tidur, atau keluarga, berhentilah dan bicarakan dengan orang yang Anda percaya atau psikolog.</div></section>
+</div>
+
+<style>
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:16px 0}.st>div{border-top:3px solid var(--ink);padding-top:10px}.st b{display:block;font-size:16px}.st .num{font-size:40px;margin:4px 0}.st span{font-size:14px;color:var(--mut)}
+.sf{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:18px 0 8px}.sf button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}.sf label{font-size:14px;font-weight:600}.sf select{display:block;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 10px;font-weight:400}
+#simt{overflow-wrap:break-word}#simt td:nth-child(n+3),#simt th:nth-child(n+3){text-align:right;white-space:nowrap}
+@media(max-width:700px){.st{grid-template-columns:minmax(0,1fr)}}
+.om{display:none}@media(max-width:600px){#simt table{table-layout:fixed}#simt th:nth-child(4){width:27%}#simt td:nth-child(3),#simt th:nth-child(3){display:none}.om{display:inline}}
+</style>
+<section class="band" id="simulasi"><div class="wrap">
+<h2>Simulasi tanpa uang</h2>
+<p style="margin-top:6px">Untuk tiap laga yang punya odds pasar, aplikasi mencatat hasil yang menurutnya paling mungkin sebelum laga mulai, lalu berpura-pura memasang Rp100.000. Setelah laga mulai, pilihannya tidak diubah lagi. Tidak ada uang sungguhan yang dipasang.</p>
+<div id="sims" aria-live="polite"></div>
+<div class="sf"><label>Kompetisi<select id="siml"></select></label><button id="simd" data-st="d"></button><button id="simo" data-st="o"></button></div>
+<div id="simt"></div><button id="simm" style="margin-top:12px">Tampilkan semua</button>
+</div></section>
+
+<div class="wrap" style="padding-block:32px 36px">
+<div class="head"><h2>Catatan akurasi Anda</h2><button class="go" id="save">Simpan prediksi ini</button></div>
+<p style="margin:6px 0 12px">Simpan prediksi dari jadwal; skor akhirnya terisi sendiri setelah data diperbarui. Setelah 30 laga atau lebih, Anda bisa menilai apakah prediksinya memang bagus.</p>
+<div id="log"></div><p class="mut" style="margin-top:8px">Tersimpan di browser ini saja dan hilang bila data browser dihapus.</p>
+</div>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+{
+// Data: nama,main,gol,kebobolan. h = pengali gol [tuan rumah, tamu]
+const L={
+en:{n:'Inggris',d:'21 Des 2026',s:'Football Web Pages',h:[1.12,.88],t:`Arsenal,16,28,14
+Manchester City,16,32,21
+Brighton,16,32,11
+Liverpool,16,23,16
+Leeds United,16,22,12
+Brentford,16,29,17
+Aston Villa,16,29,23
+Newcastle United,16,25,21
+Hull City,16,22,16
+Chelsea,16,30,29
+Bournemouth,16,22,22
+Tottenham Hotspur,16,17,17
+Nottingham Forest,16,17,21
+Everton,16,18,23
+Coventry City,16,17,34
+Sunderland,16,14,25
+Fulham,16,15,23
+Crystal Palace,16,22,38
+Ipswich Town,16,18,35
+Manchester United,16,21,35`},
+it:{n:'Italia',d:'20 Des 2026',s:'Football Web Pages',h:[1.1,.9],t:`Lazio,16,40,15
+Inter Milan,16,48,25
+AC Milan,16,32,16
+Roma,16,41,17
+Como,16,26,14
+Juventus,16,27,17
+Frosinone,16,37,32
+Bologna,16,22,18
+Atalanta,16,30,29
+Napoli,16,22,18
+Torino,16,22,25
+Monza,16,26,31
+Cagliari,16,11,22
+Genoa,16,15,27
+Sassuolo,16,22,34
+Lecce,16,15,33
+Udinese,16,18,33
+Fiorentina,16,21,34
+Venezia,16,11,28
+Parma,16,12,30`},
+de:{n:'Jerman',d:'pekan 14, Des 2026',s:'Sports Mole',h:[1.12,.88],t:`Bayer Leverkusen,14,36,20
+Freiburg,14,30,15
+Borussia Dortmund,14,23,13
+Bayern Munich,14,34,13
+RB Leipzig,14,38,23
+Augsburg,14,34,27
+Elversberg,14,27,28
+Eintracht Frankfurt,14,23,29
+Hoffenheim,14,25,25
+Werder Bremen,14,25,25
+FC Köln,14,22,20
+Mainz 05,14,27,30
+Stuttgart,14,22,25
+Hamburger SV,14,14,29
+Paderborn,14,19,24
+Schalke 04,14,11,22
+Union Berlin,14,12,37
+Mönchengladbach,14,19,36`},
+fr:{n:'Prancis',d:'13 Des 2026',s:'Maxifoot',h:[1.12,.88],t:`Paris Saint-Germain,14,31,12
+Marseille,14,29,18
+Paris FC,14,21,13
+Lyon,14,20,15
+Monaco,14,21,18
+Rennes,14,32,30
+Lille,14,16,13
+Lorient,14,14,11
+Brest,14,23,17
+Lens,14,25,20
+Nice,14,22,19
+Toulouse,14,20,20
+Le Mans,14,17,24
+Troyes,14,13,24
+Strasbourg,14,21,27
+Auxerre,14,16,29
+Angers,14,13,30
+Le Havre,14,14,28`},
+ucl:{n:'Liga Champions',d:'9 Des 2026',s:'Sports Mole',h:[1.13,.87],t:`Real Madrid,6,22,10
+Barcelona,6,20,8
+Paris Saint-Germain,6,23,8
+Como,6,20,6
+Real Betis,6,10,6
+Borussia Dortmund,6,10,7
+Liverpool,6,18,12
+Sporting CP,6,10,6
+Arsenal,6,11,8
+Aston Villa,6,13,8
+Manchester City,6,15,11
+Galatasaray,6,12,12
+Inter Milan,6,11,8
+Porto,6,9,8
+Club Brugge,6,12,12
+Villarreal,6,13,16
+Fenerbahçe,6,9,13
+Bayern Munich,6,16,12
+Atlético Madrid,6,7,6
+Manchester United,6,11,11
+Shakhtar Donetsk,6,7,5
+LASK,6,12,12
+Stuttgart,6,7,7
+Viking,6,12,14
+Napoli,6,10,14
+RB Leipzig,6,9,13
+Lille,6,7,11
+Bodø/Glimt,6,5,13
+Roma,6,12,10
+Lens,6,9,19
+PSV Eindhoven,6,5,10
+Slavia Praha,6,10,13
+AEK Athens,6,8,15
+Feyenoord,6,6,15
+Sabah,6,7,18
+Slovan Bratislava,6,1,22`},
+uel:{n:'Liga Eropa',d:'10 Des 2026',s:'Sports Mole',h:[1.13,.87],t:`Juventus,6,20,6
+Bayer Leverkusen,6,14,1
+Benfica,6,19,8
+Bournemouth,6,15,6
+Ferencváros,6,12,5
+NEC,6,14,12
+Union SG,6,14,6
+AZ Alkmaar,6,12,6
+Olympiacos,6,7,6
+Hoffenheim,6,13,8
+Beşiktaş,6,13,13
+Red Bull Salzburg,6,6,8
+Crystal Palace,6,13,9
+AC Milan,6,11,9
+Anderlecht,6,10,8
+Viktoria Plzeň,6,10,9
+Rennes,6,7,7
+Lyon,6,8,9
+Celtic,6,11,14
+Real Sociedad,6,13,8
+Levski Sofia,6,7,7
+Sunderland,6,5,8
+Dinamo Zagreb,6,6,8
+Marseille,6,4,7
+Torreense,6,10,14
+Celje,6,6,10
+Omonia,6,9,14
+OFI Crete,6,7,13
+Jagiellonia,6,7,10
+Lech Poznań,6,6,15
+Sparta Praha,6,8,11
+Celta Vigo,6,6,9
+Sturm Graz,6,4,10
+Lillestrøm,6,5,13
+Hapoel Be'er Sheva,6,3,15
+Ararat-Armenia,6,6,19`},
+id:{n:'Liga 1 Indonesia',d:'24 Des 2026',s:'Liputan6 dan hasil pekan 16',h:[1.16,.84],t:`Persija Jakarta,16,33,12
+Dewa United,16,32,16
+Persita Tangerang,16,31,19
+Persib Bandung,15,32,19
+Bali United,16,36,20
+Madura United,16,22,17
+Bhayangkara FC,16,17,16
+Borneo FC,15,20,16
+Persik Kediri,16,26,25
+Java United,16,25,20
+PSM Makassar,16,19,25
+PSIM Yogyakarta,16,19,23
+Arema FC,16,28,37
+Isenmulang Kalteng,16,15,26
+Garudayaksa FC,16,18,36
+Persebaya Surabaya,16,12,20
+PSS Sleman,16,25,36
+Persijap Jepara,16,11,38`}};
+// Tim: [pengali gol sendiri, pengali gol lawan]. Laga: [tuan rumah, tamu]
+const Q=[
+{id:'att',t:1,q:'Apakah penyerang atau kreator utama absen?',w:'Cek cedera dan skorsing. Tunggu susunan resmi, sekitar satu jam sebelum laga.',o:[['Lengkap',1,1],['Satu absen',.92,1],['Dua atau lebih',.84,1]]},
+{id:'def',t:1,q:'Apakah kiper atau bek inti absen?',w:'Sering luput karena berita lebih banyak membahas penyerang.',o:[['Lengkap',1,1],['Satu absen',1,1.07],['Dua atau lebih',1,1.15]]},
+{id:'xg',t:1,q:'Apakah jumlah golnya sesuai dengan kualitas peluang (xG)?',w:'Tim yang golnya jauh di atas xG biasanya menurun lagi, begitu juga sebaliknya.',o:[['Sesuai',1,1],['Gol di bawah xG',1.06,1],['Gol di atas xG',.94,1]]},
+{id:'frm',t:1,q:'Bagaimana permainan 5 laga terakhir dibanding rata-rata musim ini?',w:'Nilai permainannya dan mutu lawannya, bukan hanya hasil akhirnya.',o:[['Sama',1,1],['Lebih baik',1.05,.96],['Lebih buruk',.95,1.04]]},
+{id:'rst',t:1,q:'Berapa hari istirahat sejak laga terakhir?',w:'Paling terasa pada tim yang bermain di Eropa di tengah pekan.',o:[['5 hari atau lebih',1,1],['4 hari',.98,1.02],['3 hari atau kurang',.95,1.05]]},
+{id:'rot',t:1,q:'Apakah tim ini akan merotasi pemain?',w:'Lihat posisi klasemen dan apakah ada laga lebih penting sesudahnya.',o:[['Tim terbaik',1,1],['Rotasi ringan',.95,1.04],['Rotasi besar',.86,1.13]]},
+{id:'ven',q:'Seberapa penuh keuntungan kandangnya?',w:'Di Indonesia, laga kadang pindah stadion atau digelar tanpa penonton.',o:[['Kandang normal',1,1],['Tanpa penonton','half'],['Tempat netral','none']]},
+{id:'trv',q:'Seberapa jauh perjalanan tim tamu?',w:'Penting di Liga 1 Indonesia dan laga Eropa yang jauh.',o:[['Dekat',1,1],['Jauh',1.02,.97],['Antarpulau atau sangat jauh',1.04,.93]]},
+{id:'wtr',q:'Bagaimana cuaca dan lapangannya?',w:'Lapangan tergenang biasanya menurunkan jumlah gol.',o:[['Baik',1,1],['Hujan deras atau lapangan buruk',.94,.94]]},
+{id:'sty',q:'Bagaimana gaya main kedua tim bila bertemu?',w:'Terutama mengubah peluang over/under dan kedua tim mencetak gol.',o:[['Biasa',1,1],['Sama-sama terbuka',1.07,1.07],['Sama-sama bertahan',.92,.92]]}];
+const C=['Apakah saya sudah melihat susunan pemain resmi?','Apakah tanggal pembaruan data di atas masih baru?','Apakah alasan saya berbasis data, bukan karena tim favorit?','Bisakah saya menyebut satu alasan kuat mengapa prediksi ini bisa salah?','Kalau model beda jauh dari odds, apakah saya tahu informasi apa yang belum dihitung model?','Apakah saya bebas dari dorongan mengejar kekalahan sebelumnya?'];
+const O=[['1','Tuan rumah'],['x','Seri'],['2','Tamu'],['o','Over 2,5'],['u','Under 2,5']];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pc=x=>Math.round(x*100)+'%',f=(x,n=2)=>x.toFixed(n).replace('.',','),num=s=>parseFloat(String(s).replace(',','.'));
+const KEY='prediksi-bola-v1';
+let S={lg:'en',home:'Arsenal',away:'Liverpool',a:{},c:{},od:{},log:[]};
+const load=o=>{if(o&&typeof o==='object')S={...S,...o};if(!L[S.lg])S.lg='en'};
+try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const parse=t=>t.trim().split('\n').filter(x=>x.trim()).map(r=>{const p=r.split(/[,;\t]/).map(x=>x.trim());return{n:p[0],p:+p[1],gf:+p[2],ga:+p[3]}});
+let DB={},dbState='load';
+const raw=()=>DB[S.lg]?.teams||L[S.lg].t,teams=()=>parse(raw());
+function fix(){const t=teams().map(x=>x.n);if(!t.includes(S.home))S.home=t[0];if(!t.includes(S.away)||S.away===S.home)S.away=t.find(x=>x!==S.home)}
+
+// ---- Analisis laga: tiap faktor memberi pengali gol [tuan rumah, tamu]. Data tim ada di dokumen liga, kolom tm.
+const tm=(n,k=S.lg)=>DB[k]?.tm?.[n],lim=(x,m)=>Math.max(-m,Math.min(m,x)),DAY=864e5;
+const EU={ucl:'Liga Champions',uel:'Liga Eropa'};
+const pts=t=>3*(t.h[1]+t.a[1])+t.h[2]+t.a[2]-(t.ded||0);
+// Peluang absen: 1 pasti, 0,5 diragukan, 0 sudah bisa main
+function miss(x,when,first){
+ const d=new Date(when).toLocaleDateString('en-CA',{timeZone:'UTC'}),gap=(when-Date.parse(DB[S.lg].tmAt||d))/DAY;
+ if(x.r)return x.r>d?1:x.r===d&&x.y!=='S'?.5:0;
+ return x.y==='S'?(first?1:0):gap>10?.5:1}
+function absen(n,when){
+ const t=tm(n);if(!t?.ab)return null;
+ const first=!fxl().some(x=>(x.h===n||x.a===n)&&Date.parse(x.t)<when-36e5),P=t.h[0]+t.a[0],G=t.h[4]+t.a[4]||1;let at=0,de=0;
+ const L=t.ab.map(x=>({...x,w:miss(x,when,first)})).filter(x=>x.w).map(x=>{
+  const s=Math.min(1,x.m==null?.5:x.m/P);
+  at+=x.w*(s*({F:.025,M:.015,'?':.01}[x.p]||0)+.2*x.g/G);de+=x.w*s*({G:.04,D:.02,M:.01,'?':.01}[x.p]||0);
+  return{...x,s,core:x.m!=null&&s>=.5}}).sort((p,q)=>q.w*q.s-p.w*p.s);
+ return{L,at:Math.min(at,.12),de:Math.min(de,.1)}}
+function rest(n,when){
+ let l=Date.parse(tm(n)?.last||'')||0;
+ for(const k in DB)for(const x of DB[k].fx||[])if(x.h===n||x.a===n){const t=Date.parse(x.t);if(t<when-36e5&&t>l)l=t}
+ return l?Math.round((Math.floor(when/DAY)-Math.floor(l/DAY))):null}
+const run=f=>{let i=f.length-1,c=f[i],n=0;while(i>=0&&f[i]===c){n++;i--}return[c,n]};
+function mood(n,when){
+ const t=tm(n);let s=0;const w=[];if(!t?.f)return{s,w};
+ const [c,k]=run(t.f);
+ if(c==='W'&&k>=3){s++;w.push(`${k===6&&!EU[S.lg]?'setidaknya 6':k} kemenangan beruntun`)}
+ else if(c==='L'&&k>=3){s--;w.push(`${k===6&&!EU[S.lg]?'setidaknya 6':k} kekalahan beruntun`)}
+ else if(c==='L'&&k===2)w.push('dua kekalahan beruntun');
+ if(k<6&&!t.f.includes('L')){s++;w.push('6 laga terakhir tanpa kalah')}
+ if(k<6&&!t.f.includes('W')){s--;w.push('6 laga terakhir tanpa menang')}
+ if(!w.length)w.push(c==='W'?'baru saja menang':c==='L'?'baru saja kalah':'baru saja seri');
+ if(t.co){const[p,d]=t.co,g=Math.round((when-Date.parse(d))/DAY);
+  if(!p){s--;w.push(`kursi pelatih kosong sejak ${tg(d)}`)}else if(/sementara/.test(p)){s--;w.push(`dilatih ${p}`)}else if(g<=60)w.push(`pelatih baru ${p} sejak ${tg(d)}`)}
+ return{s:lim(s,2),w}}
+const tg=d=>new Date(d).toLocaleDateString('id-ID',{timeZone:'UTC',day:'numeric',month:'short'});
+// Pulau asal klub Liga 1 Indonesia
+const ISL={'Bali United':'Bali','Bhayangkara FC':'Sumatra','Borneo FC':'Kalimantan','Isenmulang Kalteng':'Kalimantan','PSM Makassar':'Sulawesi','Madura United':'Madura'};
+const NEAR=/^(Jawa|Madura)$/;
+function trip(h,a){if(S.lg!=='id')return null;const x=ISL[h]||'Jawa',y=ISL[a]||'Jawa';return{x,y,far:x!==y&&!(NEAR.test(x)&&NEAR.test(y))}}
+const C0={ven:40,form:.02,val:.06};
+function facts(hm,aw,when){
+ const h=tm(hm),a=tm(aw),F={};if(!h||!a)return F;
+ const T=Object.values(DB[S.lg].tm),avg=T.reduce((s,t)=>s+t.h[4]+t.a[4],0)/T.reduce((s,t)=>s+t.h[0]+t.a[0],0),[hh,ha]=L[S.lg].h;
+ const r=(t,s,i,b)=>{const P=t.h[0]+t.a[0],e=(t.h[i]+t.a[i]+6*avg)/(P+6)*b,v=t[s];return(v[i]+C0.ven*e)/(v[0]+C0.ven)/e};
+ F.ven=[r(h,'h',4,hh)*r(a,'a',5,hh),r(a,'a',4,ha)*r(h,'h',5,ha)];
+ const fo=t=>{const p=[...t.f].reduce((s,c)=>s+(c==='W'?3:c==='D'?1:0),0)/(t.f.length||1),P=t.h[0]+t.a[0];return lim(C0.form*(p-(3*(t.h[1]+t.a[1])+t.h[2]+t.a[2])/P),.05)};
+ if(!EU[S.lg]){const x=fo(h)-fo(a);F.frm=[1+x,1-x]}
+ if(h.v&&a.v){const x=lim(C0.val*Math.log(h.v/a.v),.18);F.val=[Math.exp(x),Math.exp(-x)]}
+ const x=absen(hm,when??Date.now()),y=absen(aw,when??Date.now());
+ if(x||y){F.att=[1-(x?.at||0),1-(y?.at||0)];F.def=[1+(y?.de||0),1+(x?.de||0)];F.ab=[x,y]}
+ const sc=when!=null;when??=Date.now();const p=sc?rest(hm,when):null,q=sc?rest(aw,when):null,z=d=>d==null?0:d<=3?.05:d===4?.02:0;F.rs=[p,q];F.rst=[(1-z(p))*(1+z(q)),(1-z(q))*(1+z(p))];
+ const t=trip(hm,aw);F.tr=t;F.trv=t?.far?[1.02,.97]:[1,1];
+ const u=mood(hm,when),v=mood(aw,when),m=.01*(u.s-v.s);F.md=[u,v];F.psy=[1+m,1-m];
+ return F}
+// Pengali tiap faktor. Jawaban pengguna mengganti hitungan otomatis untuk hal yang sama.
+const FK=['ven','val','att','def','psy','frm','rst','trv'];
+function mults(ans,hm,aw,when,off){
+ const F=facts(hm,aw,when),R=[1,1];if(off==='*')return R;
+ for(const k of FK){if(!F[k]||off?.includes(k))continue;let[x,y]=F[k];
+  if((k==='frm'||k==='rst')&&(ans[k+'h']!=null||ans[k+'a']!=null))continue;
+  if((k==='ven'||k==='trv')&&ans[k+'m']!=null)continue;
+  if(k==='att'){if(ans.atth!=null)x=1;if(ans.atta!=null)y=1}
+  if(k==='def'){if(ans.defh!=null)y=1;if(ans.defa!=null)x=1}
+  R[0]*=x;R[1]*=y}
+ return R}
+const GR=[['ven','Kandang dan tandang',['ven']],['val','Kedalaman tim',['val']],['ab','Pemain absen',['att','def']],['prs','Tekanan klasemen',null],['psy','Psikologis',['psy']],['frm','Form 6 laga',['frm']],['mt','Serangan dan pertahanan',null],['rst','Istirahat dan jadwal',['rst']],['trv','Perjalanan',['trv']]];
+// Geseran peluang menang (poin) bila satu faktor dihitung dibanding diabaikan
+function shifts(ans,hm,aw,when){
+ const A=model(ans,hm,aw,when),o={};
+ for(const[id,,k]of GR)if(k){const B=model(ans,hm,aw,when,k),h=(A[1]-B[1])*100,a=(A[2]-B[2])*100;o[id]=h>=a?[0,h]:[1,a]}
+ return o}
+const top=(s,n)=>Object.entries(s).filter(x=>x[1][1]>=.5).sort((p,q)=>q[1][1]-p[1][1]).slice(0,n);
+const rec=v=>`${v[1]} menang, ${v[2]} seri, ${v[3]} kalah`,uang=(v,c)=>c==='Rp'?`Rp${f(v,0)} miliar`:v>=1000?`€${f(v/1000)} miliar`:`€${f(v,0)} juta`;
+function press(n){
+ const T=Object.entries(DB[S.lg].tm).map(([m,t])=>({m,p:pts(t),g:t.h[4]+t.a[4]-t.h[5]-t.a[5],s:t.h[4]+t.a[4],P:t.h[0]+t.a[0]})).sort((a,b)=>b.p-a.p||b.g-a.g||b.s-a.s),N=T.length,i=T.findIndex(x=>x.m===n),t=T[i],at=`Peringkat ${i+1}, ${t.p} poin.`;
+ if(EU[S.lg]){const l=8-t.P,c=T[23].p,d=T[7].p,s=` Sisa ${l} laga.`;
+  if(t.p+3*l<c)return['Rendah',`${at} Sudah tidak bisa mengejar 24 besar.${s}`];
+  if(i>=24)return['Tinggi',`${at} Di luar 24 besar, ${c===t.p?'poinnya sama dengan':`tertinggal ${c-t.p} poin dari`} batas lolos.${s}`];
+  if(i<8)return[t.p-T[8].p<=2?'Sedang':'Rendah',`${at} Di zona lolos langsung, unggul ${t.p-T[8].p} poin atas peringkat 9.${s}`];
+  return[t.p-T[24].p<=1||d-t.p<=1?'Tinggi':'Sedang',`${at} Di zona playoff, ${d===t.p?'poinnya sama dengan':`${d-t.p} poin dari`} 8 besar dan ${t.p===T[24].p?'poinnya sama dengan peringkat 25':`${t.p-T[24].p} poin di atas peringkat 25`}.${s}`]}
+ const b=T[N-4].p,r=T[N-3].p;
+ if(i>=N-3)return['Tinggi',`${at} Di tiga terbawah, ${b===t.p?'poinnya sama dengan':`tertinggal ${b-t.p} poin dari`} tim di atasnya.`];
+ if(i===0)return[t.p-T[1].p<=3?'Tinggi':'Sedang',`${at} Memimpin dengan selisih ${t.p-T[1].p} poin.`];
+ if(t.p-r<=4)return['Tinggi',`${at} Hanya ${t.p-r} poin di atas tiga terbawah.`];
+ if(T[0].p-t.p<=4)return['Tinggi',`${at} Mengejar puncak, selisih ${T[0].p-t.p} poin.`];
+ if(i<4)return['Sedang',`${at} Di empat besar, ${T[0].p-t.p} poin dari puncak.`];
+ if(T[3].p-t.p<=4)return['Sedang',`${at} ${T[3].p-t.p} poin dari empat besar.`];
+ return['Rendah',`${at} Papan tengah, ${t.p-r} poin di atas tiga terbawah.`]}
+const rk=(n,i)=>{const v=t=>(t.h[i]+t.a[i])/(t.h[0]+t.a[0]),E=DB[S.lg].tm,x=v(E[n]);return[1+Object.values(E).filter(t=>i===4?v(t)>x+1e-9:v(t)<x-1e-9).length,x]};
+const chip=s=>`<span class="fm" role="img" aria-label="${[...s].map(c=>({W:'menang',D:'seri',L:'kalah'}[c])).join(', ')}">${[...s].map(c=>`<i class="${c}">${{W:'M',D:'S',L:'K'}[c]}</i>`).join('')}</span>`;
+function cell(id,n,i,F,when){
+ const t=tm(n),v=i?t.a:t.h,cu=DB[S.lg].tmV;
+ if(id==='ven')return`<b>${i?'Tandang':'Kandang'}: ${v[0]?rec(v):'belum pernah main'}</b>${v[0]?`Gol ${v[4]}–${v[5]}, ${f((3*v[1]+v[2])/v[0],1)} poin per laga.`:''}`;
+ if(id==='val'){const e=!EU[S.lg]&&['ucl','uel'].find(k=>tm(n,k));return`<b>${t.v?`Nilai skuad ${uang(t.v,cu)}`:'Nilai skuad belum ada datanya'}</b>${t.sz?`${t.sz} pemain di skuad. `:''}${e?`Tenaganya terbagi dengan ${EU[e]}.`:''}`}
+ if(id==='ab'){const x=F.ab?.[i];if(!x)return'<b>Belum ada laporan</b>Cek berita tim sebelum laga.';if(!x.L.length)return'<b>Tidak ada absen yang dilaporkan</b>';
+  const p=x.L.filter(y=>y.w===1).length,d=x.L.length-p,c=x.L.filter(y=>y.core).length;
+  return`<b>${[p&&`${p} absen`,d&&`${d} diragukan`].filter(Boolean).join(', ')}${c?`, ${c} di antaranya pemain inti`:''}</b>${x.L.slice(0,5).map(y=>`${esc(y.n)} (${y.w<1?'diragukan':{S:'skorsing',C:'cedera/sakit',L:'dibekukan klub'}[y.y]}${y.r&&y.w===1&&y.y!=='S'?`, perkiraan kembali ${tg(y.r)}`:''})`).join('; ')}${x.L.length>5?`; dan ${x.L.length-5} lainnya`:''}.`}
+ if(id==='prs'){const[l,s]=press(n);return`<b>Tekanan ${l.toLowerCase()}</b>${s}`}
+ if(id==='psy'){const m=F.md[i];return`<b>${m.s>0?'Kepercayaan diri tinggi':m.s<0?'Mental sedang goyah':'Stabil'}</b>${esc(m.w.join('; ').replace(/^./,c=>c.toUpperCase()))}.`}
+ if(id==='frm')return`${chip(t.f)}${[...t.f].reduce((s,c)=>s+(c==='W'?3:c==='D'?1:0),0)} dari ${t.f.length*3} poin. Kanan paling baru.`;
+ if(id==='mt'){const[a,x]=rk(n,4),[d,y]=rk(n,5);return`<b>Serangan ke-${a}, pertahanan ke-${d}</b>${f(x)} gol dan ${f(y)} kebobolan per laga.`}
+ if(id==='rst'){const d=F.rs[i];return d==null?'<b>Belum diketahui</b>':d>13?'<b>Jeda panjang</b>Belum ada laga lain yang tercatat dalam dua pekan sebelumnya.':`<b>${d} hari sejak laga sebelumnya</b>${d<=3?'Sangat mepet.':d===4?'Agak mepet.':'Cukup.'}`}
+ if(id==='trv')return i?`<b>${F.tr.far?`Menyeberang dari ${F.tr.y} ke ${F.tr.x}`:'Tidak antarpulau'}</b>`:`<b>Bermain di ${F.tr.x}</b>`}
+function ana(){
+ const c=cur(),when=c?Date.parse(c.t):null,F=facts(S.home,S.away,when);
+ if(!F.ven){$('an').innerHTML=`<h2>Analisis laga</h2><p style="margin-top:8px">${dbState==='load'?'Memuat analisis…':'Data analisis untuk laga ini belum bisa dimuat, jadi prediksi memakai rata-rata gol saja.'}</p>`;return}
+ const s=shifts(S.a,S.home,S.away,when),A=model(S.a),B=model(S.a,S.home,S.away,when,'*'),N=[S.home,S.away],m=DB[S.lg],tr=R=>[R[1],R.x,R[2]].map(pc).join(' / ');
+ const K=top(s,2).map(([id,[i,v]])=>`${GR.find(g=>g[0]===id)[1].toLowerCase()} (${esc(N[i])} +${f(v,1)} poin)`);
+ const old=Date.now()-Date.parse(m.tmAt)>7*DAY;
+ $('an').innerHTML=`<h2>Analisis laga</h2><p class="sum">${K.length?`Yang paling menggeser prediksi: <b>${K.join(' dan ')}</b>.`:'Tidak ada faktor yang menggeser prediksi dengan berarti.'} Dari rata-rata gol saja peluangnya ${tr(B)}; setelah analisis menjadi <b>${tr(A)}</b> (menang ${esc(S.home)} / seri / menang ${esc(S.away)}).</p>
+<div class="ar hd"><b>${esc(S.home)}</b><span></span><b>${esc(S.away)}</b></div>${GR.filter(g=>(g[0]!=='trv'||F.tr)&&(g[0]!=='rst'||c)).map(([id,t,k])=>{const x=s[id],w=x?Math.min(50,x[1]*5):0;
+ return`<div class="ar"><div>${cell(id,S.home,0,F,when)}</div><div class="md"><h3>${t}</h3>${k?`<i class="sh"><u class="${x[0]?'r':'l'}" style="width:${x[1]<.5?0:w}%"></u></i><small>${x[1]<.5?'Hampir tidak menggeser':`${esc(N[x[0]])} +${f(x[1],1)} poin`}</small>`:`<small>${id==='mt'?'Sudah masuk hitungan dasar':'Konteks, tidak mengubah angka'}</small>`}</div><div>${cell(id,S.away,1,F,when)}</div></div>`}).join('')}
+<p class="mut" style="margin-top:12px;max-width:80ch">Data per ${tgs(m.tmAt)}: ${esc(m.tmSrc)}.${old?' <b>Data ini sudah lebih dari seminggu, cek lagi cedera dan klasemen.</b>':''} Pemain inti berarti tampil di setidaknya separuh laga. Psikologis dibaca dari hasil beruntun dan situasi pelatih, bukan dari kondisi batin pemain. Intensitas pressing (PPDA) belum ada datanya.</p>`}
+const tgs=d=>new Date(d).toLocaleDateString('id-ID',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
+const whenOf=(h,a)=>{const x=fxl().find(x=>x.h===h&&x.a===a);return x?Date.parse(x.t):null};
+function model(ans,hm=S.home,aw=S.away,when=whenOf(hm,aw),off){
+ const T=teams(),P=T.reduce((s,t)=>s+t.p,0),avg=T.reduce((s,t)=>s+t.gf,0)/P,K=6; // K: tarik ke rata-rata liga karena sampel kecil
+ const r=n=>{const t=T.find(x=>x.n===n);return{...t,at:(t.gf+K*avg)/(t.p+K)/avg,de:(t.ga+K*avg)/(t.p+K)/avg}};
+ const h=r(hm),a=r(aw);let [hh,ha]=L[S.lg].h,mh=1,ma=1;
+ for(const q of Q)for(const side of q.t?['h','a']:['m']){
+  const o=q.o[ans[q.id+side]];if(!o)continue;
+  if(o[1]==='none'){hh=1;ha=1}else if(o[1]==='half'){hh=(1+hh)/2;ha=(1+ha)/2}
+  else if(side==='a'){ma*=o[1];mh*=o[2]}else{mh*=o[1];ma*=o[2]}}
+ const[fh,fa]=mults(ans,hm,aw,when,off),lh=avg*h.at*a.de*hh*mh*fh,la=avg*a.at*h.de*ha*ma*fa,N=11,M=[],rho=-.08;
+ const po=(l,k)=>{let v=Math.exp(-l);for(let i=1;i<=k;i++)v*=l/i;return v};let sum=0;
+ for(let i=0;i<N;i++){M[i]=[];for(let j=0;j<N;j++){
+  const c=i+j===0?1-lh*la*rho:i===0&&j===1?1+lh*rho:i===1&&j===0?1+la*rho:i===1&&j===1?1-rho:1; // koreksi Dixon-Coles
+  sum+=M[i][j]=po(lh,i)*po(la,j)*c}}
+ const R={M,lh,la,avg,h,a,1:0,x:0,2:0,o:0,o1:0,o3:0,bt:0,top:[]};
+ M.forEach((row,i)=>row.forEach((v,j)=>{v/=sum;row[j]=v;R[i>j?1:i<j?2:'x']+=v;if(i+j>2)R.o+=v;if(i+j>1)R.o1+=v;if(i+j>3)R.o3+=v;if(i&&j)R.bt+=v;R.top.push([i,j,v])}));
+ R.u=1-R.o;R.top.sort((p,q)=>q[2]-p[2]);return R}
+
+function static_(){
+ $('lg').innerHTML=Object.entries(L).map(([k,l])=>`<button data-l="${k}" aria-pressed="${k===S.lg}">${l.n}</button>`).join('');
+ const o=s=>teams().map(t=>t.n).sort((a,b)=>a.localeCompare(b)).map(n=>`<option${n===s?' selected':''}>${esc(n)}</option>`).join('');
+ $('home').innerHTML=o(S.home);$('away').innerHTML=o(S.away);
+ $('qs').innerHTML=Q.map(q=>`<div class="q"><b>${q.q}</b><p class="mut">${q.w}</p>${(q.t?[['h',S.home],['a',S.away]]:[['m','']]).map(([s,n])=>`<div class="row"${n?'':' style="grid-template-columns:minmax(0,1fr)"'}>${n?`<span>${esc(n)}</span>`:''}<div class="op" role="group" aria-label="${esc(q.q+' '+n)}">${q.o.map((x,i)=>`<button data-q="${q.id+s}" data-i="${i}" aria-pressed="${S.a[q.id+s]===i}">${x[0]}</button>`).join('')}</div></div>`).join('')}</div>`).join('');
+ $('ck').innerHTML=C.map((c,i)=>`<label><input type="checkbox" id="c${i}" data-c="${i}"${S.c[i]?' checked':''}><span>${c}</span></label>`).join('');
+ $('od').innerHTML=O.map(([k,n])=>`<label>${n}<input id="o${k}" data-o="${k}" inputmode="decimal" placeholder="mis. 2,10" value="${esc(S.od[k]||'')}"></label>`).join('');}
+
+function draw(){
+ const R=model(S.a),B=model({}),t=R.top[0];
+ $('zones').innerHTML=`<div class="score"><span class="num">${t[0]}–${t[1]}</span><small>skor paling<br>mungkin, ${pc(t[2])}</small></div>`;
+ $('zones').insertAdjacentHTML('afterbegin',[['1',S.home+' menang','home'],['x','Seri','draw'],['2',S.away+' menang','away']].map(([k,n,c])=>`<div class="z" style="flex-grow:${R[k]*100};background:var(--${c})"><div class="num">${pc(R[k])}</div><span>${esc(n)}</span></div>`).join(''));
+ const n=Object.keys(S.a).length,tot=Q.reduce((s,q)=>s+(q.t?2:1),0),d=k=>{const v=Math.round(R[k]*100)-Math.round(B[k]*100);return(v>0?'+':'')+v};
+ $('eff').innerHTML=`<b>${n} dari ${tot} terjawab.</b> `+(n?`Perubahan dari hitungan awal, dalam poin persen: ${esc(S.home)} ${d('1')}, seri ${d('x')}, ${esc(S.away)} ${d('2')}, over 2,5 ${d('o')}.`:'Prediksi memakai data dan analisis otomatis di atas.');
+ $('mk').innerHTML=[['Over 1,5 gol',R.o1],['Over 2,5 gol',R.o],['Under 2,5 gol',R.u],['Over 3,5 gol',R.o3],['Kedua tim gol',R.bt],['Kandang/seri',R[1]+R.x],['Tamu/seri',R[2]+R.x]].map(([a,v])=>`<div class="bar"><span>${a}</span><i><u style="width:${v*100}%"></u></i><b>${pc(v)}</b></div>`).join('');
+ const mx=t[2];let g='<div></div>'+[0,1,2,3,4,5].map(j=>`<div><b>${j}</b></div>`).join('');
+ for(let i=0;i<6;i++){g+=`<div><b>${i}</b></div>`;for(let j=0;j<6;j++){const v=R.M[i][j],s=v/mx;g+=`<div class="${i===t[0]&&j===t[1]?'top':''}" style="background:color-mix(in srgb,#0b6b3a ${Math.round(s*100)}%,var(--soft));color:${s>.5?'#fff':'var(--ink)'}">${f(v*100,1)}</div>`}}
+ $('mx').innerHTML=g;$('tops').textContent='Tiga skor teratas: '+R.top.slice(0,3).map(x=>`${x[0]}–${x[1]} (${pc(x[2])})`).join(', ')+'.';
+const m=DB[S.lg];
+ $('base').innerHTML=`<div class="scroll"><table><thead><tr><th>Tim</th><th>Main</th><th>Gol/laga</th><th>Kebobolan/laga</th><th>Perkiraan gol</th></tr></thead><tbody>${[[R.h,R.lh],[R.a,R.la]].map(([x,l])=>`<tr><td><b>${esc(x.n)}</b></td><td>${x.p}</td><td>${f(x.gf/x.p)}</td><td>${f(x.ga/x.p)}</td><td><b>${f(l)}</b></td></tr>`).join('')}</tbody></table></div><p class="mut" style="margin-top:8px">Data gol ${L[S.lg].n}: ${esc(m?.src||L[S.lg].s)}, ${esc(m?.asOf||L[S.lg].d)}. Metode: Poisson dengan koreksi Dixon-Coles untuk skor rendah, lalu disesuaikan dengan faktor di bagian Analisis laga.</p>`;
+ ana();owarn();odds(R);const c=C.filter((_,i)=>S.c[i]).length;
+ $('ckr').textContent=c===C.length?'Semua sudah diperiksa. Hasilnya tetap tidak pasti.':`${c} dari ${C.length} terpenuhi. Selama belum lengkap, anggap prediksi ini masih mentah.`;
+ logs();store()}
+
+// ---- Peringatan odds. Tingkat 2 = waspada, 1 = catatan. Tandanya soal harga yang janggal, bukan bukti niat bandar.
+const NM={'1':0,x:1,'2':2},mkt=(h,a)=>DB[S.lg]?.od?.[h+'|'+a];
+function flags(o,h,a,when,p){
+ const s=o.reduce((t,v)=>t+1/v,0),W=[[],[],[]],all=[],P=p&&p.map(v=>v/p.reduce((x,y)=>x+y)),R=model({},h,a,when),M=[R[1],R.x,R[2]];
+ if(s-1>=.08)all.push([2,`Potongan bandar ${f((s-1)*100,1)}%, di atas ambang 8% yang dipakai aplikasi ini. Ketiga harga dipangkas, jadi pemain rugi lebih cepat.`]);
+ o.forEach((v,i)=>{const q=1/v/s,e=P&&v*P[i];
+  if(e&&e<=.9)W[i].push([2,`Bayaran terlalu kecil: dari tiap Rp100 ribu yang dipasang, rata-rata kembali sekitar Rp${Math.round(e*100)} ribu.`]);
+  if(e&&e>=1.05)W[i].push([2,'Harga terlalu manis dibanding peluang pembanding. Bisa jadi umpan, salah harga, atau ada kabar tim yang belum Anda tahu.']);
+  if(v>=7)W[i].push([1,'Bayaran besar yang menggoda. Pada odds setinggi ini potongan bandar biasanya paling besar.']);
+  if(Math.abs(q-M[i])>=.1)W[i].push([1,`Pasar memberi ${pc(q)}, hitungan aplikasi ${pc(M[i])}. Lebih sering model yang kurang info; cek berita tim.`])});
+ return{s,W,all,lv:Math.max(0,...all.map(x=>x[0]),...W.flat().map(x=>x[0]))}}
+const tag=l=>`<b class="tg t${l}">${['Wajar','Catatan','Waspada'][l]}</b>`;
+function owarn(){
+ const c=cur(),o=c&&mkt(c.h,c.a),m=DB[S.lg],N=[S.home+' menang','Seri',S.away+' menang'];
+ if(!o)$('ow').innerHTML='<p>Belum ada odds pasar untuk laga ini. Isi odds yang Anda lihat di bawah untuk memeriksanya.</p>';
+ else{const F=flags(o,c.h,c.a,Date.parse(c.t),c.p),oa=m.odD?.[c.h+'|'+c.a],od=oa||m.odAt,old=Date.now()-Date.parse(od)>2*DAY;
+  $('ow').innerHTML=`<p>${F.lv===2?'<b>Ada odds yang perlu diwaspadai di laga ini.</b>':F.lv?'Tidak ada tanda kuat, tetapi ada catatan.':'Tidak ada tanda janggal di laga ini.'} Total potongan bandar ${f((F.s-1)*100,1)}%.</p>${F.all.map(x=>`<p class="ln">${tag(x[0])} ${x[1]}</p>`).join('')}
+<div class="ol">${o.map((v,i)=>{const w=F.W[i],l=Math.max(F.all.length?2:0,...w.map(x=>x[0]));return`<div><span>${esc(N[i])}</span><span class="num">${f(v)}</span>${tag(l)}<p>${w.length?w.map(x=>x[1]).join(' '):`${F.all.length?'Bayarannya ikut terpangkas potongan tinggi. ':''}Setara peluang ${pc(1/v/F.s)} setelah potongan bandar dibuang.`}</p></div>`}).join('')}</div>
+<p class="mut">Odds pasar per ${tgs(od)} dari ${oa?'football-data.co.uk, rata-rata':'OddsPortal, gabungan'} beberapa bandar.${c.p?'':' Laga ini belum punya peluang pembanding, jadi yang diperiksa hanya potongan bandar, odds besar, dan beda dengan hitungan aplikasi.'}${old?' <b>Odds ini sudah lebih dari 2 hari dan mungkin berubah.</b>':''}</p>`}
+ // odds yang diisi pengguna
+ const v=O.map(([k])=>num(S.od[k])),U=[],g=(a,t)=>{const s=a.reduce((x,y)=>x+1/y,0)-1;
+  if(s<0)U.push([2,`${t}: tidak ada potongan bandar sama sekali (${f(s*100,1)}%). Bandar tidak bekerja gratis. Periksa salah ketik; kalau angkanya benar, situsnya patut dicurigai.`]);
+  else if(s>=.08)U.push([2,`${t}: potongan bandar ${f(s*100,1)}%, di atas ambang 8% yang dipakai aplikasi ini.`])};
+ if(v.slice(0,3).every(x=>x>1))g(v.slice(0,3),'1X2');if(v.slice(3).every(x=>x>1)){g(v.slice(3),'Over/under');
+  const R=model({}),q=1/v[3]/(1/v[3]+1/v[4]);if(Math.abs(q-R.o)>=.1)U.push([1,`Over 2,5: bandar memberi ${pc(q)}, hitungan aplikasi ${pc(R.o)}. Cek berita tim dan cuaca.`])}
+ O.slice(0,3).forEach(([k],i)=>{const x=v[i];if(!(x>1)||!o)return;const r=x/o[i];
+  if(r>=1.1)U.push([2,`${esc(N[i])}: odds ${f(x)} jauh di atas harga pasar ${f(o[i])}. Bisa jadi harga lama, salah harga, atau umpan dari situs yang nanti menyulitkan pencairan.`]);
+  else if(r<=.9)U.push([2,`${esc(N[i])}: odds ${f(x)} jauh di bawah harga pasar ${f(o[i])}. Bayarannya dipangkas.`])});
+ $('uw').innerHTML=U.length?U.map(x=>`<p class="ln">${tag(x[0])} ${x[1]}</p>`).join(''):v.some(x=>x>1)?'<p class="ln">Belum ada tanda janggal dari odds yang Anda isi.</p>':''}
+function odds(R){
+ let rows='',note=[];
+ const fp=cur()?.p,line=(k,m)=>{const d=(R[k]-m)*100;if(Math.abs(d)>=8)note.big=1;return`<tr><td><b>${O.find(o=>o[0]===k)[1]}</b></td><td>${pc(m)}</td><td>${pc(R[k])}</td><td>${d>0?'+':''}${f(d,1)}</td><td>${f(1/R[k])}</td></tr>`};
+ if(fp&&!['1','x','2'].every(k=>num(S.od[k])>1)){rows=['1','x','2'].map((k,i)=>line(k,fp[i]/100)).join('');note.push('1X2: peluang dari penyedia data olahraga.')}
+ for(const g of[['1','x','2'],['o','u']]){const v=g.map(k=>num(S.od[k]));if(!v.every(x=>x>1))continue;
+  const s=v.reduce((a,x)=>a+1/x,0);note.push(`${g.length===3?'1X2':'Over/under'}: margin bandar ${f((s-1)*100,1)}%.`);
+  g.forEach((k,i)=>rows+=line(k,1/v[i]/s))}
+ $('cmp').innerHTML=rows?`<div class="scroll"><table><thead><tr><th>Hasil</th><th>Pembanding</th><th>Model</th><th>Selisih (poin)</th><th>Odds impas model</th></tr></thead><tbody>${rows}</tbody></table></div><p style="margin-top:10px">${note.join(' ')} ${note.big?'<b>Ada selisih 8 poin atau lebih.</b> Biasanya itu berarti pembanding tahu sesuatu yang belum dihitung model, bukan peluang untung. Periksa lagi cedera dan susunan pemain.':'Model dan pembanding cukup sejalan.'}</p>`:'<p class="mut">Isi ketiga odds 1X2, atau pasangan over dan under, untuk melihat perbandingannya.</p>'}
+
+function logs(){
+ const G=S.log;if(!G.length){$('log').innerHTML='<p class="mut">Belum ada prediksi tersimpan.</p>';return}
+ const D=G.map(g=>({k:out(g.r),p:g.p})).filter(x=>x.k!=null);
+ const hit=D.filter(x=>x.p.indexOf(Math.max(...x.p))===x.k).length,br=D.reduce((s,x)=>s+x.p.reduce((a,p,i)=>a+(p-(i===x.k?1:0))**2,0),0)/D.length;
+ $('log').innerHTML=(D.length?`<p style="margin-bottom:8px"><b>${hit} dari ${D.length} hasil tertebak.</b> Skor Brier ${f(br,3)} (makin kecil makin baik; tebakan asal rata bernilai 0,667).</p>`:'')+`<div class="scroll"><table><thead><tr><th>Laga</th><th>1 / X / 2</th><th>Skor akhir</th><th></th></tr></thead><tbody>${G.map((g,i)=>`<tr><td>${esc(g.h)} v ${esc(g.a)}<br><span class="mut">${esc(g.l)}, ${esc(g.d)}</span></td><td>${g.p.map(x=>Math.round(x*100)).join(' / ')}</td><td><input style="width:84px" data-r="${i}" aria-label="Skor akhir ${esc(g.h)} lawan ${esc(g.a)}" placeholder="2-1" value="${esc(g.r||'')}"></td><td><button data-del="${i}">Hapus</button></td></tr>`).join('')}</tbody></table></div>`}
+
+// ---- Simulasi tanpa uang. Pilihan dibekukan di dokumen liga/sim sebelum laga; skor 90 menit dari kolom res tiap liga.
+let SIM=[];const STK=1e5,V={l:'',st:'',all:false};
+const rp=x=>(x<0?'−':x>0?'+':'')+'Rp'+Math.abs(Math.round(x)).toLocaleString('id-ID');
+const out=s=>{const m=/^\s*(\d+)\s*[-–:]\s*(\d+)\s*$/.exec(s||'');return m?+m[1]>+m[2]?0:+m[1]<+m[2]?2:1:null};
+function simRows(){return SIM.map(g=>{
+ const x=(DB[g.k]?.res||[]).find(x=>x.h===g.h&&x.a===g.a&&Math.abs(Date.parse(x.t)-Date.parse(g.t))<2592e5),k=out(x?.s),fav=g.o.indexOf(Math.min(...g.o)),w=i=>k==null?0:i===k?STK*(g.o[i]-1):-STK;
+ return{...g,s:x?.s,res:k,fav,win:w(g.i),fw:w(fav),ts:Date.parse(g.t)}})}
+function simu(){
+ const A=simRows(),R=A.filter(g=>!V.l||g.k===V.l),D=R.filter(g=>g.res!=null).sort((a,b)=>b.ts-a.ts),W=R.filter(g=>g.res==null).sort((a,b)=>a.ts-b.ts),n=D.length;
+ $('siml').innerHTML='<option value="">Semua</option>'+Object.keys(L).filter(k=>A.some(g=>g.k===k)).map(k=>`<option value="${k}"${k===V.l?' selected':''}>${L[k].n}</option>`).join('');
+ const st=V.st||(n?'d':'o');$('simd').textContent=`Selesai (${n})`;$('simo').textContent=`Belum ada skor (${W.length})`;for(const b of['simd','simo'])$(b).setAttribute('aria-pressed',$(b).dataset.st===st);
+ if(!A.length){$('sims').innerHTML=`<p style="margin-top:12px">${dbState==='load'?'Memuat simulasi…':dbState==='no'?'Simulasi tidak bisa dimuat.':'Belum ada pilihan yang tercatat.'}</p>`;$('simt').innerHTML='';$('simm').hidden=true;return}
+ if(!n)$('sims').innerHTML=`<p style="margin-top:14px;font-size:17px"><b>${W.length} pilihan sudah tercatat, belum ada yang punya skor.</b>${W[0]?.ts>Date.now()?` Laga pertama: ${esc(W[0].h)} lawan ${esc(W[0].a)}, ${esc(tgl(W[0].t))}.`:''}</p>`;
+ else{
+  const sum=k=>D.reduce((s,g)=>s+g[k],0),p=sum('win'),q=sum('fw'),h=D.filter(g=>g.i===g.res).length,hf=D.filter(g=>g.fav===g.res).length,ex=D.reduce((s,g)=>s+g.p[g.i],0)/n,df=D.filter(g=>g.i!==g.fav).length;
+  const mu=p/n,sd=Math.sqrt(D.reduce((s,g)=>s+(g.win-mu)**2,0)/Math.max(1,n-1)),luck=n<30||Math.abs(mu)<2*sd/Math.sqrt(n);
+  const v=n<30?`Baru ${n} laga selesai. Hasil sependek ini masih banyak dipengaruhi kebetulan; tunggu setidaknya 30 laga, lebih baik ratusan.`:luck?`Dari ${n} laga, untung-rugi ini masih bisa muncul karena kebetulan, jadi belum membuktikan apa pun.`:p>0?`Dari ${n} laga, untungnya lebih besar daripada yang biasa muncul karena kebetulan. Itu belum menjamin laga berikutnya.`:`Dari ${n} laga, ruginya lebih besar daripada yang biasa muncul karena kebetulan. Prediksinya belum bisa mengalahkan odds pasar.`;
+  $('sims').innerHTML=`<div class="st"><div><b>Untung-rugi simulasi</b><div class="num">${rp(p)}</div><span>${f(p/n/STK*100,1).replace('-','−')}% dari total Rp${(n*STK).toLocaleString('id-ID')} yang dipasang pura-pura</span></div><div><b>Tebakan benar</b><div class="num">${h} dari ${n}</div><span>${pc(h/n)} benar; aplikasi memperkirakan ${pc(ex)}</span></div><div><b>Kalau selalu ikut favorit pasar</b><div class="num">${rp(q)}</div><span>${hf} dari ${n} benar. Pilihan aplikasi berbeda di ${df} laga.</span></div></div><p>${v}</p>`}
+ const T=st==='d'?D:W,X=V.all?T:T.slice(0,10);
+ $('simt').innerHTML=X.length?`<table><thead><tr><th>Laga</th><th>Pilihan</th><th>Odds</th><th>${st==='d'?'Hasil':'Bila benar'}</th></tr></thead><tbody>${X.map(g=>{const s=g.o.reduce((t,v)=>t+1/v,0),nm=[g.h,'Seri',g.a];
+  return`<tr><td>${esc(g.h)} v ${esc(g.a)}<br><span class="mut">${esc(L[g.k]?.n||g.k)}, ${esc(tgl(g.t))}</span></td><td><b>${esc(nm[g.i])}</b><br><span class="mut">Aplikasi ${pc(g.p[g.i])}, pasar ${pc(1/g.o[g.i]/s)}<span class="om">, odds ${f(g.o[g.i])}</span></span></td><td>${f(g.o[g.i])}</td><td>${st==='d'?`<b>${rp(g.win)}</b><br><span class="mut">Skor ${esc(g.s)}</span>`:g.ts<Date.now()-108e5?'<span class="mut">Menunggu skor</span>':rp(STK*(g.o[g.i]-1))}</td></tr>`}).join('')}</tbody></table>`:`<p class="mut">${st==='d'?'Belum ada laga yang selesai.':'Tidak ada laga yang menunggu skor.'}</p>`;
+ $('simm').hidden=T.length<=10;$('simm').textContent=V.all?'Tampilkan 10 saja':`Tampilkan semua (${T.length})`}
+$('siml').onchange=e=>{V.l=e.target.value;V.all=false;simu()};
+for(const b of['simd','simo'])$(b).onclick=()=>{V.st=$(b).dataset.st;V.all=false;simu()};
+$('simm').onclick=()=>{V.all=!V.all;simu()};
+
+const tgl=t=>new Date(t).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' WIB';
+function fxl(){const n=new Set(teams().map(t=>t.n));return(DB[S.lg]?.fx||[]).filter(x=>n.has(x.h)&&n.has(x.a)&&Date.parse(x.t)>Date.now()-72e5).sort((a,b)=>Date.parse(a.t)-Date.parse(b.t))}
+function cur(){return fxl().find(x=>x.h===S.home&&x.a===S.away)}
+function sched(){
+ const F=fxl(),m=DB[S.lg],u=m&&Date.parse(m.updatedAt),old=u&&Date.now()-u>1728e5;
+ $('fxs').textContent=m?`Diperbarui ${tgl(u)}.`+(old?' Data ini sudah lebih dari 2 hari, jadwal bisa berubah.':'')+(F.length?'':' Belum ada jadwal berikutnya untuk liga ini.'):dbState==='load'?'Memuat jadwal…':'Jadwal tidak bisa dimuat. Pilih dua tim di bawah.';
+ $('fx').innerHTML=F.map((x,i)=>{const w=Date.parse(x.t),r=model({},x.h,x.a,w),p=[r[1],r.x,r[2]],ow=mkt(x.h,x.a),wl=ow&&flags(ow,x.h,x.a,w,x.p).lv===2,k=tm(x.h)&&top(shifts({},x.h,x.a,w),1)[0];return`<button data-f="${i}" aria-pressed="${x.h===S.home&&x.a===S.away}"><small>${esc(tgl(x.t))}</small><b>${esc(x.h)}</b><b>${esc(x.a)}</b><i>${p.map(v=>`<u style="width:${v*100}%"></u>`).join('')}</i><small>${p.map(pc).join(' / ')}</small>${k?`<small class="kf">${GR.find(g=>g[0]===k[0])[1]}: ${esc(k[1][0]?x.a:x.h)} +${f(k[1][1],1)}</small>`:''}${wl?'<small class="ob">Waspada odds</small>':''}</button>`}).join('');
+ $('fx').hidden=!F.length;simu()}
+const first=()=>{const F=fxl();if(F.length&&!cur()&&!Object.keys(S.a).length){S.home=F[0].h;S.away=F[0].a}};
+const all=()=>{fix();static_();draw();sched()};
+// Jawaban tentang tim & odds hanya berlaku untuk satu laga
+const fresh=()=>{S.a={};S.od={};S.c={};all()};
+$('lg').onclick=e=>{const k=e.target.dataset.l;if(k&&k!==S.lg){S.lg=k;const t=teams();S.home=t[0].n;S.away=t[1].n;S.a={};first();fresh();$('fx').scrollLeft=0;$('lg').querySelector(`[data-l=${k}]`).focus()}};
+$('home').onchange=e=>{const p=S.home;S.home=e.target.value;if(S.home===S.away)S.away=p;fresh()};
+$('away').onchange=e=>{const p=S.away;S.away=e.target.value;if(S.home===S.away)S.home=p;fresh()};
+$('fx').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const i=+b.dataset.f,x=fxl()[i],sl=$('fx').scrollLeft;if(!x)return;S.home=x.h;S.away=x.a;fresh();$('fx').scrollLeft=sl;$('fx').children[i]?.focus({preventScroll:true})};
+for(const [b,d] of [['pv',-1],['nx',1]])$(b).onclick=()=>$('fx').scrollBy({left:d*$('fx').clientWidth*.8,behavior:'smooth'});
+$('swap').onclick=()=>{[S.home,S.away]=[S.away,S.home];fresh()};
+$('reset').onclick=()=>{S.a={};all()};
+$('qs').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q,i=+b.dataset.i;if(S.a[k]===i)delete S.a[k];else S.a[k]=i;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',S.a[k]===+x.dataset.i);draw()};
+$('ck').onchange=e=>{S.c[e.target.dataset.c]=e.target.checked;draw()};
+$('od').oninput=e=>{S.od[e.target.dataset.o]=e.target.value;draw()};
+$('save').onclick=()=>{const R=model(S.a);const c=cur();S.log.unshift({h:S.home,a:S.away,k:S.lg,t:c?.t||'',l:L[S.lg].n,d:c?tgl(c.t):new Date().toLocaleDateString('id-ID'),p:[R[1],R.x,R[2]],r:''});draw()};
+$('log').onchange=e=>{const i=e.target.dataset.r;if(i!==undefined){S.log[i].r=e.target.value;draw()}};
+$('log').onclick=e=>{const i=e.target.dataset.del;if(i!==undefined){S.log.splice(+i,1);draw()}};
+const got=(k,d)=>{if(typeof d?.teams==='string'){const T=parse(d.teams);if(T.length>1&&T.every(t=>t.n&&t.p>0&&t.gf>=0&&t.ga>=0))DB[k]=d}};
+const fill=()=>{for(const g of S.log)if(!g.r&&g.t){const x=(DB[g.k]?.res||[]).find(x=>x.h===g.h&&x.a===g.a&&Math.abs(Date.parse(x.t)-Date.parse(g.t))<2592e5);if(x)g.r=x.s}};
+{const D=JSON.parse($('data').textContent);
+ for(const k in D)if(L[k])got(k,D[k]);
+ SIM=(D.sim?.picks||[]).filter(g=>L[g.k]&&g.o?.length===3&&g.p?.length===3);
+ dbState='ok';first();fill();all()}
+}
+</script>
+</body>
+</html>

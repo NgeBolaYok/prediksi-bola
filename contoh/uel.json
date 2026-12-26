@@ -1,0 +1,1731 @@
+{
+ "asOf": "10 Des 2026",
+ "fx": [
+  {
+   "a": "Union SG",
+   "h": "Beşiktaş",
+   "t": "2027-01-21T17:45:00Z"
+  },
+  {
+   "a": "Celje",
+   "h": "Ararat-Armenia",
+   "t": "2027-01-21T17:45:00Z"
+  },
+  {
+   "a": "Juventus",
+   "h": "Ferencváros",
+   "t": "2027-01-21T17:45:00Z"
+  },
+  {
+   "a": "Lyon",
+   "h": "Jagiellonia",
+   "t": "2027-01-21T17:45:00Z"
+  },
+  {
+   "a": "Bournemouth",
+   "h": "Lillestrøm",
+   "t": "2027-01-21T17:45:00Z"
+  },
+  {
+   "a": "Benfica",
+   "h": "NEC",
+   "t": "2027-01-21T17:45:00Z"
+  },
+  {
+   "a": "Hoffenheim",
+   "h": "Olympiacos",
+   "t": "2027-01-21T17:45:00Z"
+  },
+  {
+   "a": "Viktoria Plzeň",
+   "h": "Real Sociedad",
+   "t": "2027-01-21T17:45:00Z"
+  },
+  {
+   "a": "OFI Crete",
+   "h": "Sturm Graz",
+   "t": "2027-01-21T17:45:00Z"
+  },
+  {
+   "a": "Dinamo Zagreb",
+   "h": "AZ Alkmaar",
+   "t": "2027-01-21T20:00:00Z"
+  },
+  {
+   "a": "Red Bull Salzburg",
+   "h": "Bayer Leverkusen",
+   "t": "2027-01-21T20:00:00Z"
+  },
+  {
+   "a": "Marseille",
+   "h": "Celtic",
+   "t": "2027-01-21T20:00:00Z"
+  },
+  {
+   "a": "Sparta Praha",
+   "h": "Crystal Palace",
+   "t": "2027-01-21T20:00:00Z"
+  },
+  {
+   "a": "Celta Vigo",
+   "h": "Hapoel Be'er Sheva",
+   "t": "2027-01-21T20:00:00Z"
+  },
+  {
+   "a": "Torreense",
+   "h": "Lech Poznań",
+   "t": "2027-01-21T20:00:00Z"
+  },
+  {
+   "a": "AC Milan",
+   "h": "Levski Sofia",
+   "t": "2027-01-21T20:00:00Z"
+  },
+  {
+   "a": "Sunderland",
+   "h": "Anderlecht",
+   "t": "2027-01-21T20:00:00Z"
+  },
+  {
+   "a": "Omonia",
+   "h": "Rennes",
+   "t": "2027-01-21T20:00:00Z"
+  },
+  {
+   "a": "Ararat-Armenia",
+   "h": "AC Milan",
+   "t": "2027-01-28T20:00:00Z"
+  },
+  {
+   "a": "Rennes",
+   "h": "Sparta Praha",
+   "t": "2027-01-28T20:00:00Z"
+  },
+  {
+   "a": "Hapoel Be'er Sheva",
+   "h": "Bournemouth",
+   "t": "2027-01-28T20:00:00Z"
+  },
+  {
+   "a": "Crystal Palace",
+   "h": "Red Bull Salzburg",
+   "t": "2027-01-28T20:00:00Z"
+  },
+  {
+   "a": "Jagiellonia",
+   "h": "Viktoria Plzeň",
+   "t": "2027-01-28T20:00:00Z"
+  },
+  {
+   "a": "Sturm Graz",
+   "h": "Dinamo Zagreb",
+   "t": "2027-01-28T20:00:00Z"
+  },
+  {
+   "a": "Real Sociedad",
+   "h": "Juventus",
+   "t": "2027-01-28T20:00:00Z"
+  },
+  {
+   "a": "NEC",
+   "h": "Celje",
+   "t": "2027-01-28T20:00:00Z"
+  },
+  {
+   "a": "Lech Poznań",
+   "h": "OFI Crete",
+   "t": "2027-01-28T20:00:00Z"
+  },
+  {
+   "a": "Anderlecht",
+   "h": "Marseille",
+   "t": "2027-01-28T20:00:00Z"
+  },
+  {
+   "a": "Bayer Leverkusen",
+   "h": "Lyon",
+   "t": "2027-01-28T20:00:00Z"
+  },
+  {
+   "a": "Beşiktaş",
+   "h": "Omonia",
+   "t": "2027-01-28T20:00:00Z"
+  },
+  {
+   "a": "Celtic",
+   "h": "Union SG",
+   "t": "2027-01-28T20:00:00Z"
+  },
+  {
+   "a": "Lillestrøm",
+   "h": "Celta Vigo",
+   "t": "2027-01-28T20:00:00Z"
+  },
+  {
+   "a": "Olympiacos",
+   "h": "Torreense",
+   "t": "2027-01-28T20:00:00Z"
+  },
+  {
+   "a": "AZ Alkmaar",
+   "h": "Benfica",
+   "t": "2027-01-28T20:00:00Z"
+  },
+  {
+   "a": "Levski Sofia",
+   "h": "Sunderland",
+   "t": "2027-01-28T20:00:00Z"
+  },
+  {
+   "a": "Ferencváros",
+   "h": "Hoffenheim",
+   "t": "2027-01-28T20:00:00Z"
+  }
+ ],
+ "od": {
+  "AZ Alkmaar|Dinamo Zagreb": [
+   1.86,
+   3.9,
+   3.6
+  ],
+  "Anderlecht|Sunderland": [
+   2.9,
+   3.4,
+   2.35
+  ],
+  "Ararat-Armenia|Celje": [
+   4.2,
+   3.7,
+   1.76
+  ],
+  "Bayer Leverkusen|Red Bull Salzburg": [
+   1.25,
+   6,
+   9
+  ],
+  "Beşiktaş|Union SG": [
+   2.15,
+   3.8,
+   3
+  ],
+  "Celtic|Marseille": [
+   2.2,
+   3.65,
+   2.95
+  ],
+  "Crystal Palace|Sparta Praha": [
+   1.62,
+   4.2,
+   4.6
+  ],
+  "Ferencváros|Juventus": [
+   3.6,
+   3.4,
+   2
+  ],
+  "Hapoel Be'er Sheva|Celta Vigo": [
+   7.5,
+   5,
+   1.38
+  ],
+  "Jagiellonia|Lyon": [
+   3.5,
+   3.6,
+   2
+  ],
+  "Lech Poznań|Torreense": [
+   1.42,
+   4.8,
+   6.5
+  ],
+  "Levski Sofia|AC Milan": [
+   5.25,
+   3.8,
+   1.64
+  ],
+  "Lillestrøm|Bournemouth": [
+   12,
+   6.5,
+   1.2
+  ],
+  "NEC|Benfica": [
+   4.5,
+   4.5,
+   1.62
+  ],
+  "Olympiacos|Hoffenheim": [
+   2.15,
+   3.7,
+   3
+  ],
+  "Real Sociedad|Viktoria Plzeň": [
+   1.65,
+   4.2,
+   4.5
+  ],
+  "Rennes|Omonia": [
+   1.36,
+   5.25,
+   7
+  ],
+  "Sturm Graz|OFI Crete": [
+   1.52,
+   4.3,
+   5.75
+  ]
+ },
+ "odAt": "2026-12-23",
+ "res": [],
+ "src": "Sports Mole",
+ "teams": "Juventus,6,20,6\nBayer Leverkusen,6,14,1\nBenfica,6,19,8\nBournemouth,6,15,6\nFerencváros,6,12,5\nNEC,6,14,12\nUnion SG,6,14,6\nAZ Alkmaar,6,12,6\nOlympiacos,6,7,6\nHoffenheim,6,13,8\nBeşiktaş,6,13,13\nRed Bull Salzburg,6,6,8\nCrystal Palace,6,13,9\nAC Milan,6,11,9\nAnderlecht,6,10,8\nViktoria Plzeň,6,10,9\nRennes,6,7,7\nLyon,6,8,9\nCeltic,6,11,14\nReal Sociedad,6,13,8\nLevski Sofia,6,7,7\nSunderland,6,5,8\nDinamo Zagreb,6,6,8\nMarseille,6,4,7\nTorreense,6,10,14\nCelje,6,6,10\nOmonia,6,9,14\nOFI Crete,6,7,13\nJagiellonia,6,7,10\nLech Poznań,6,6,15\nSparta Praha,6,8,11\nCelta Vigo,6,6,9\nSturm Graz,6,4,10\nLillestrøm,6,5,13\nHapoel Be'er Sheva,6,3,15\nArarat-Armenia,6,6,19",
+ "tm": {
+  "AC Milan": {
+   "a": [
+    3,
+    2,
+    0,
+    1,
+    8,
+    5
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 3,
+     "n": "Mario Gila",
+     "p": "D",
+     "r": "2027-10-15",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Pervis Estupiñán",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 5,
+     "n": "Adrien Rabiot",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Samuel Chukwueze",
+     "p": "F",
+     "r": "2027-02-14",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Alexis Saelemaekers",
+     "p": "M",
+     "r": "2027-03-13",
+     "y": "C"
+    }
+   ],
+   "f": "LWLLWW",
+   "h": [
+    3,
+    1,
+    0,
+    2,
+    3,
+    4
+   ],
+   "v": 503.2
+  },
+  "AZ Alkmaar": {
+   "a": [
+    3,
+    2,
+    0,
+    1,
+    8,
+    3
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 5,
+     "n": "Ayoub Oufkir",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Kees Smit",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 3,
+     "n": "Lewis Schouten",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Jizz Hornkamp",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "LWWLWW",
+   "h": [
+    3,
+    2,
+    0,
+    1,
+    4,
+    3
+   ]
+  },
+  "Anderlecht": {
+   "a": [
+    3,
+    2,
+    0,
+    1,
+    6,
+    2
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Tawfik Bentayeb",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "ded": 1,
+   "f": "LLWWWL",
+   "h": [
+    3,
+    1,
+    0,
+    2,
+    4,
+    6
+   ]
+  },
+  "Ararat-Armenia": {
+   "a": [
+    3,
+    0,
+    0,
+    3,
+    3,
+    8
+   ],
+   "f": "LLLLLL",
+   "h": [
+    3,
+    0,
+    0,
+    3,
+    3,
+    11
+   ]
+  },
+  "Bayer Leverkusen": {
+   "a": [
+    3,
+    3,
+    0,
+    0,
+    8,
+    0
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 5,
+     "n": "Ibrahim Maza",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Martin Terrier",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Robert Andrich",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "WWWLWW",
+   "h": [
+    3,
+    2,
+    0,
+    1,
+    6,
+    1
+   ],
+   "sz": 29,
+   "v": 480.95
+  },
+  "Benfica": {
+   "a": [
+    3,
+    2,
+    0,
+    1,
+    6,
+    5
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Leandro Barreiro",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "WWWWLW",
+   "h": [
+    3,
+    3,
+    0,
+    0,
+    13,
+    3
+   ]
+  },
+  "Beşiktaş": {
+   "a": [
+    3,
+    1,
+    0,
+    2,
+    5,
+    9
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 3,
+     "n": "Emmanuel Agbadou",
+     "p": "D",
+     "r": "2027-03-22",
+     "y": "C"
+    }
+   ],
+   "f": "WWDLWL",
+   "h": [
+    3,
+    2,
+    1,
+    0,
+    8,
+    4
+   ]
+  },
+  "Bournemouth": {
+   "a": [
+    3,
+    3,
+    0,
+    0,
+    7,
+    3
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 3,
+     "n": "Alex Scott",
+     "p": "M",
+     "r": "2026-12-26",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Alex Tóth",
+     "p": "M",
+     "r": "2027-02-06",
+     "y": "C"
+    }
+   ],
+   "f": "WWWWWL",
+   "h": [
+    3,
+    2,
+    0,
+    1,
+    8,
+    3
+   ],
+   "sz": 29,
+   "v": 574.35
+  },
+  "Celje": {
+   "a": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    4
+   ],
+   "f": "LLDWDD",
+   "h": [
+    3,
+    0,
+    2,
+    1,
+    3,
+    6
+   ]
+  },
+  "Celta Vigo": {
+   "a": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    3
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Carl Starfelt",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Iago Aspas",
+     "p": "F",
+     "r": "2027-01-02",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Borja Iglesias",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 3,
+     "n": "Álvaro Núñez",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "LLWLLD",
+   "h": [
+    3,
+    0,
+    0,
+    3,
+    3,
+    6
+   ]
+  },
+  "Celtic": {
+   "a": [
+    3,
+    2,
+    0,
+    1,
+    6,
+    7
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 3,
+     "n": "Callum Osmand",
+     "p": "F",
+     "r": "2026-12-28",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Mika Baur",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "LLLWWW",
+   "h": [
+    3,
+    1,
+    0,
+    2,
+    5,
+    7
+   ]
+  },
+  "Crystal Palace": {
+   "a": [
+    3,
+    0,
+    2,
+    1,
+    6,
+    7
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 5,
+     "n": "Jørgen Strand Larsen",
+     "p": "F",
+     "r": "2026-12-30",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Ben Chilwell",
+     "p": "D",
+     "r": "2027-01-02",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Jean-Philippe Mateta",
+     "p": "F",
+     "r": "2027-01-16",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 5,
+     "n": "Jaydee Canvot",
+     "p": "D",
+     "r": "2026-12-27",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 5,
+     "n": "Tyrick Mitchell",
+     "p": "D",
+     "r": "2026-12-27",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 3,
+     "n": "Walter Benítez",
+     "p": "G",
+     "r": "2026-12-27",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 3,
+     "n": "Ismaïla Sarr",
+     "p": "F",
+     "r": "2027-01-02",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 5,
+     "n": "Quinten Timber",
+     "p": "M",
+     "r": "2027-01-06",
+     "y": "C"
+    }
+   ],
+   "co": [
+    "Thomas Frank",
+    "2026-11-16"
+   ],
+   "f": "WLDDWD",
+   "h": [
+    3,
+    2,
+    1,
+    0,
+    7,
+    2
+   ],
+   "sz": 30,
+   "v": 538.4
+  },
+  "Dinamo Zagreb": {
+   "a": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    2
+   ],
+   "ab": [],
+   "f": "DWLWLL",
+   "h": [
+    3,
+    1,
+    0,
+    2,
+    3,
+    6
+   ]
+  },
+  "Ferencváros": {
+   "a": [
+    3,
+    2,
+    0,
+    1,
+    6,
+    3
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 3,
+     "n": "Aleksandar Ćirković",
+     "p": "M",
+     "r": "2027-02-01",
+     "y": "S"
+    }
+   ],
+   "f": "WWWWDL",
+   "h": [
+    3,
+    2,
+    1,
+    0,
+    6,
+    2
+   ]
+  },
+  "Hapoel Be'er Sheva": {
+   "a": [
+    3,
+    0,
+    0,
+    3,
+    2,
+    8
+   ],
+   "ab": [],
+   "f": "DLLLLL",
+   "h": [
+    3,
+    0,
+    1,
+    2,
+    1,
+    7
+   ]
+  },
+  "Hoffenheim": {
+   "a": [
+    3,
+    1,
+    1,
+    1,
+    5,
+    4
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Nathan De Cat",
+     "p": "M",
+     "r": "2027-01-10",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Bernardo",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Valentin Gendrey",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Albian Hajdari",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "LLWDWW",
+   "h": [
+    3,
+    2,
+    0,
+    1,
+    8,
+    4
+   ],
+   "sz": 28,
+   "v": 285.95
+  },
+  "Jagiellonia": {
+   "a": [
+    3,
+    0,
+    1,
+    2,
+    2,
+    4
+   ],
+   "ab": [],
+   "f": "LWLLDD",
+   "h": [
+    3,
+    1,
+    1,
+    1,
+    5,
+    6
+   ]
+  },
+  "Juventus": {
+   "a": [
+    3,
+    3,
+    0,
+    0,
+    9,
+    3
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Juan Cabal",
+     "p": "D",
+     "r": "2027-02-05",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Loïs Openda",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "WWDWWW",
+   "h": [
+    3,
+    2,
+    1,
+    0,
+    11,
+    3
+   ],
+   "v": 612.7
+  },
+  "Lech Poznań": {
+   "a": [
+    3,
+    0,
+    1,
+    2,
+    3,
+    9
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 5,
+     "n": "Patrik Wålemark",
+     "p": "M",
+     "r": "2027-02-06",
+     "y": "S"
+    },
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Antoni Kozubal",
+     "p": "M",
+     "r": "2027-02-14",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 3,
+     "n": "Wojciech Mońka",
+     "p": "D",
+     "r": "2027-07-31",
+     "y": "C"
+    }
+   ],
+   "f": "LLDLDW",
+   "h": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    6
+   ]
+  },
+  "Levski Sofia": {
+   "a": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    3
+   ],
+   "ab": [],
+   "f": "LDWWLD",
+   "h": [
+    3,
+    1,
+    1,
+    1,
+    4,
+    4
+   ]
+  },
+  "Lillestrøm": {
+   "a": [
+    3,
+    0,
+    3,
+    0,
+    4,
+    4
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Linus Alperud",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 5,
+     "n": "Felix Va",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 3,
+     "n": "Daniel Bassi",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "LDLLDD",
+   "h": [
+    3,
+    0,
+    0,
+    3,
+    1,
+    9
+   ]
+  },
+  "Lyon": {
+   "a": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    5
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Rémy Descamps",
+     "p": "G",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Ernest Nuamah",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Julien Duranville",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Mads Bidstrup",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Mohamed Ouédraogo",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Clinton Mata",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 3,
+     "n": "Tyler Morton",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Pavel Šulc",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "co": [
+    "Carlos Vicens",
+    "2026-11-09"
+   ],
+   "f": "WWLDDD",
+   "h": [
+    3,
+    1,
+    2,
+    0,
+    5,
+    4
+   ],
+   "sz": 30,
+   "v": 261.65
+  },
+  "Marseille": {
+   "a": [
+    3,
+    1,
+    0,
+    2,
+    2,
+    5
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 6,
+     "n": "Ulisses Garcia",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Emerson",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Derek Cornelius",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "ded": 1,
+   "f": "LLLWWD",
+   "h": [
+    3,
+    1,
+    1,
+    1,
+    2,
+    2
+   ],
+   "sz": 22,
+   "v": 181.85
+  },
+  "NEC": {
+   "a": [
+    3,
+    2,
+    0,
+    1,
+    7,
+    9
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 6,
+     "n": "Tjaronn Chery",
+     "p": "M",
+     "r": "2027-01-10",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Perr Schuurs",
+     "p": "D",
+     "r": "2027-01-10",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 5,
+     "n": "Darko Nejašmić",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Philippe Sandler",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Bram Nuytinck",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "LDWWWW",
+   "h": [
+    3,
+    2,
+    1,
+    0,
+    7,
+    3
+   ]
+  },
+  "OFI Crete": {
+   "a": [
+    3,
+    1,
+    0,
+    2,
+    4,
+    8
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 5,
+     "n": "Lorenzo Dickmann",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "WLLWLL",
+   "h": [
+    3,
+    1,
+    0,
+    2,
+    3,
+    5
+   ]
+  },
+  "Olympiacos": {
+   "a": [
+    3,
+    1,
+    2,
+    0,
+    2,
+    1
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Gustavo Puerta",
+     "p": "M",
+     "r": "2027-01-18",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Chiquinho",
+     "p": "M",
+     "r": "2027-02-01",
+     "y": "C"
+    }
+   ],
+   "f": "WWWDLD",
+   "h": [
+    3,
+    2,
+    0,
+    1,
+    5,
+    5
+   ]
+  },
+  "Omonia": {
+   "a": [
+    3,
+    1,
+    0,
+    2,
+    5,
+    7
+   ],
+   "ab": [],
+   "f": "WWLLLL",
+   "h": [
+    3,
+    1,
+    0,
+    2,
+    4,
+    7
+   ]
+  },
+  "Real Sociedad": {
+   "a": [
+    3,
+    1,
+    1,
+    1,
+    8,
+    3
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 6,
+     "n": "Jon Gorrotxategi",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 3,
+     "n": "Ander Barrenetxea",
+     "p": "F",
+     "r": "2027-01-02",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 3,
+     "n": "Job Ochieng",
+     "p": "F",
+     "r": "2027-01-09",
+     "y": "C"
+    }
+   ],
+   "f": "LDWDLW",
+   "h": [
+    3,
+    1,
+    1,
+    1,
+    5,
+    5
+   ]
+  },
+  "Red Bull Salzburg": {
+   "a": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    4
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 3,
+     "n": "Dominik Schmid",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Haris Tabaković",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 3,
+     "n": "Kevin Boma",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "WLDLWW",
+   "h": [
+    3,
+    2,
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  "Rennes": {
+   "a": [
+    3,
+    0,
+    2,
+    1,
+    3,
+    5
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Abdelhamid Aït Boudlal",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 5,
+     "n": "Brice Samba",
+     "p": "G",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Mahdi Camara",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "DWDDLW",
+   "h": [
+    3,
+    2,
+    1,
+    0,
+    4,
+    2
+   ],
+   "sz": 26,
+   "v": 233.3
+  },
+  "Sparta Praha": {
+   "a": [
+    3,
+    1,
+    0,
+    2,
+    4,
+    3
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 5,
+     "n": "Jakub Surovčík",
+     "p": "G",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "WDLLLL",
+   "h": [
+    3,
+    0,
+    1,
+    2,
+    4,
+    8
+   ]
+  },
+  "Sturm Graz": {
+   "a": [
+    3,
+    0,
+    0,
+    3,
+    1,
+    7
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 6,
+     "n": "Luis Balbo",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Daniil Khudyakov",
+     "p": "G",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "DLWLLL",
+   "h": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    3
+   ]
+  },
+  "Sunderland": {
+   "a": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    5
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Daniel Ballard",
+     "p": "D",
+     "r": "2026-12-26",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 6,
+     "n": "Chris Rigg",
+     "p": "M",
+     "r": "2026-12-26",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 5,
+     "n": "Enzo Le Fée",
+     "p": "M",
+     "r": "2026-12-26",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Omar Alderete",
+     "p": "D",
+     "r": "2026-12-30",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Brian Brobbey",
+     "p": "F",
+     "r": "2027-01-16",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Wilson Isidor",
+     "p": "F",
+     "r": "2026-12-26",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Granit Xhaka",
+     "p": "M",
+     "r": "2027-01-16",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Chemsdine Talbi",
+     "p": "F",
+     "r": "2027-01-16",
+     "y": "C"
+    }
+   ],
+   "f": "WWDLDL",
+   "h": [
+    3,
+    1,
+    1,
+    1,
+    2,
+    3
+   ],
+   "sz": 28,
+   "v": 393.88
+  },
+  "Torreense": {
+   "a": [
+    3,
+    1,
+    0,
+    2,
+    5,
+    8
+   ],
+   "f": "WLLWLL",
+   "h": [
+    3,
+    1,
+    0,
+    2,
+    5,
+    6
+   ]
+  },
+  "Union SG": {
+   "a": [
+    3,
+    2,
+    1,
+    0,
+    7,
+    3
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 3,
+     "n": "Mateo Biondić",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "WDWWDD",
+   "h": [
+    3,
+    1,
+    2,
+    0,
+    7,
+    3
+   ]
+  },
+  "Viktoria Plzeň": {
+   "a": [
+    3,
+    2,
+    0,
+    1,
+    5,
+    4
+   ],
+   "ab": [],
+   "f": "LLLWWW",
+   "h": [
+    3,
+    1,
+    0,
+    2,
+    5,
+    5
+   ]
+  }
+ },
+ "tmAt": "2026-12-24",
+ "tmSrc": "UEFA, Sportsgambler, Transfermarkt",
+ "tmV": "€",
+ "updatedAt": "2026-12-24T15:45:00Z"
+}

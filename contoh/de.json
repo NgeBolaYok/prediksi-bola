@@ -1,0 +1,1255 @@
+{
+ "asOf": "20 Des 2026",
+ "fx": [
+  {
+   "a": "Mainz 05",
+   "h": "Borussia Dortmund",
+   "p": [
+    58,
+    21.7,
+    20.3
+   ],
+   "t": "2027-01-08T19:30:00Z"
+  },
+  {
+   "a": "Augsburg",
+   "h": "Stuttgart",
+   "p": [
+    52,
+    21.5,
+    26.5
+   ],
+   "t": "2027-01-09T14:30:00Z"
+  },
+  {
+   "a": "Elversberg",
+   "h": "Hoffenheim",
+   "p": [
+    57.3,
+    20.6,
+    22.1
+   ],
+   "t": "2027-01-09T14:30:00Z"
+  },
+  {
+   "a": "Schalke 04",
+   "h": "Eintracht Frankfurt",
+   "p": [
+    60.5,
+    20.5,
+    19
+   ],
+   "t": "2027-01-09T14:30:00Z"
+  },
+  {
+   "a": "Freiburg",
+   "h": "FC Köln",
+   "p": [
+    31.3,
+    26.3,
+    42.4
+   ],
+   "t": "2027-01-09T14:30:00Z"
+  },
+  {
+   "a": "RB Leipzig",
+   "h": "Paderborn",
+   "p": [
+    18.8,
+    19,
+    62.2
+   ],
+   "t": "2027-01-09T14:30:00Z"
+  },
+  {
+   "a": "Bayern Munich",
+   "h": "Mönchengladbach",
+   "p": [
+    12.3,
+    14.8,
+    72.9
+   ],
+   "t": "2027-01-09T17:30:00Z"
+  },
+  {
+   "a": "Union Berlin",
+   "h": "Werder Bremen",
+   "p": [
+    60.6,
+    21,
+    18.4
+   ],
+   "t": "2027-01-10T14:30:00Z"
+  },
+  {
+   "a": "Bayer Leverkusen",
+   "h": "Hamburger SV",
+   "p": [
+    15.9,
+    17.9,
+    66.2
+   ],
+   "t": "2027-01-10T16:30:00Z"
+  },
+  {
+   "a": "Stuttgart",
+   "h": "RB Leipzig",
+   "p": [
+    55.3,
+    20.2,
+    24.5
+   ],
+   "t": "2027-01-12T17:30:00Z"
+  },
+  {
+   "a": "Mönchengladbach",
+   "h": "Augsburg",
+   "t": "2027-01-12T19:30:00Z"
+  },
+  {
+   "a": "Hoffenheim",
+   "h": "Mainz 05",
+   "t": "2027-01-12T19:30:00Z"
+  },
+  {
+   "a": "Borussia Dortmund",
+   "h": "FC Köln",
+   "t": "2027-01-12T19:30:00Z"
+  }
+ ],
+ "od": {
+  "Augsburg|Mönchengladbach": [
+   1.71,
+   4.33,
+   4.2
+  ],
+  "Borussia Dortmund|Mainz 05": [
+   1.68,
+   4.5,
+   4.75
+  ],
+  "Eintracht Frankfurt|Schalke 04": [
+   1.61,
+   4.6,
+   5
+  ],
+  "FC Köln|Borussia Dortmund": [
+   3.4,
+   4,
+   1.95
+  ],
+  "FC Köln|Freiburg": [
+   3,
+   3.6,
+   2.25
+  ],
+  "Hamburger SV|Bayer Leverkusen": [
+   6,
+   5.2,
+   1.47
+  ],
+  "Hoffenheim|Elversberg": [
+   1.7,
+   4.7,
+   4.4
+  ],
+  "Mainz 05|Hoffenheim": [
+   2.55,
+   3.8,
+   2.5
+  ],
+  "Mönchengladbach|Bayern Munich": [
+   7.5,
+   6,
+   1.33
+  ],
+  "Paderborn|RB Leipzig": [
+   4.9,
+   4.8,
+   1.58
+  ],
+  "RB Leipzig|Stuttgart": [
+   1.73,
+   4.6,
+   3.8
+  ],
+  "Stuttgart|Augsburg": [
+   1.83,
+   4.7,
+   3.7
+  ],
+  "Werder Bremen|Union Berlin": [
+   1.6,
+   4.7,
+   5
+  ]
+ },
+ "odAt": "2026-12-24",
+ "res": [],
+ "src": "Sports Mole",
+ "teams": "Bayer Leverkusen,14,36,20\nFreiburg,14,30,15\nBorussia Dortmund,14,23,13\nBayern Munich,14,34,13\nRB Leipzig,14,38,23\nAugsburg,14,34,27\nElversberg,14,27,28\nEintracht Frankfurt,14,23,29\nHoffenheim,14,25,25\nWerder Bremen,14,25,25\nFC Köln,14,22,20\nMainz 05,14,27,30\nStuttgart,14,22,25\nHamburger SV,14,14,29\nPaderborn,14,19,24\nSchalke 04,14,11,22\nUnion Berlin,14,12,37\nMönchengladbach,14,19,36",
+ "tm": {
+  "Augsburg": {
+   "a": [
+    6,
+    2,
+    0,
+    4,
+    17,
+    17
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Noahkai Banks",
+     "p": "D",
+     "r": "2027-01-10",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 10,
+     "n": "Chrislain Matsima",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "LWWWLW",
+   "h": [
+    8,
+    4,
+    3,
+    1,
+    17,
+    10
+   ],
+   "sz": 28,
+   "v": 177.8
+  },
+  "Bayer Leverkusen": {
+   "a": [
+    7,
+    4,
+    1,
+    2,
+    15,
+    13
+   ],
+   "ab": [
+    {
+     "g": 1,
+     "m": 11,
+     "n": "Facundo Medina",
+     "p": "D",
+     "r": "2027-01-13",
+     "y": "S"
+    },
+    {
+     "g": 3,
+     "m": 13,
+     "n": "Ibrahim Maza",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Martin Terrier",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 1,
+     "m": 7,
+     "n": "Robert Andrich",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "WWWWWW",
+   "h": [
+    7,
+    6,
+    0,
+    1,
+    21,
+    7
+   ],
+   "sz": 29,
+   "v": 480.95
+  },
+  "Bayern Munich": {
+   "a": [
+    7,
+    3,
+    3,
+    1,
+    10,
+    8
+   ],
+   "ab": [
+    {
+     "g": 1,
+     "m": 10,
+     "n": "Joshua Kimmich",
+     "p": "D",
+     "r": "2027-01-09",
+     "y": "S"
+    },
+    {
+     "g": 2,
+     "m": 12,
+     "n": "Aleksandar Pavlović",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 5,
+     "n": "Manuel Neuer",
+     "p": "G",
+     "r": "2027-01-10",
+     "y": "C"
+    },
+    {
+     "g": 4,
+     "m": 10,
+     "n": "Harry Kane",
+     "p": "F",
+     "r": "2027-03-06",
+     "y": "C"
+    },
+    {
+     "g": 1,
+     "m": 8,
+     "n": "Konrad Laimer",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 1,
+     "m": 4,
+     "n": "Jamal Musiala",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 2,
+     "m": 8,
+     "n": "Ismael Saibari",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "WDDWLW",
+   "h": [
+    7,
+    5,
+    2,
+    0,
+    24,
+    5
+   ],
+   "sz": 24,
+   "v": 1040
+  },
+  "Borussia Dortmund": {
+   "a": [
+    7,
+    4,
+    2,
+    1,
+    8,
+    6
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 13,
+     "n": "Waldemar Anton",
+     "p": "D",
+     "r": "2027-01-23",
+     "y": "S"
+    },
+    {
+     "g": 0,
+     "m": 12,
+     "n": "Julian Ryerson",
+     "p": "D",
+     "r": "2027-01-12",
+     "y": "S"
+    },
+    {
+     "g": 0,
+     "m": 8,
+     "n": "Ramy Bensebaini",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 12,
+     "n": "Gregor Kobel",
+     "p": "G",
+     "r": "2027-01-15",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Samuele Inácio",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 1,
+     "m": 1,
+     "n": "Giannis Konstantelias",
+     "p": "M",
+     "r": "2027-06-01",
+     "y": "C"
+    }
+   ],
+   "f": "WWLWWL",
+   "h": [
+    7,
+    5,
+    1,
+    1,
+    15,
+    7
+   ],
+   "sz": 30,
+   "v": 564.45
+  },
+  "Eintracht Frankfurt": {
+   "a": [
+    8,
+    1,
+    4,
+    3,
+    13,
+    21
+   ],
+   "ab": [
+    {
+     "g": 1,
+     "m": 14,
+     "n": "Raphael Onyedika",
+     "p": "M",
+     "r": "2027-01-13",
+     "y": "S"
+    },
+    {
+     "g": 0,
+     "m": 13,
+     "n": "Elias Baum",
+     "p": "D",
+     "r": "2027-01-13",
+     "y": "S"
+    },
+    {
+     "g": 0,
+     "m": 9,
+     "n": "Mario Götze",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 1,
+     "m": 12,
+     "n": "Farès Chaïbi",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 12,
+     "n": "Robin Koch",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "DWDWDL",
+   "h": [
+    6,
+    4,
+    1,
+    1,
+    10,
+    8
+   ],
+   "sz": 26,
+   "v": 288.25
+  },
+  "Elversberg": {
+   "a": [
+    7,
+    2,
+    1,
+    4,
+    9,
+    16
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 5,
+     "n": "Nicholas Mickelson",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 8,
+     "n": "Jan Gyamerah",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 2,
+     "m": 10,
+     "n": "Cole Campbell",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "LLLWWD",
+   "h": [
+    7,
+    4,
+    1,
+    2,
+    18,
+    12
+   ],
+   "sz": 27,
+   "v": 58.05
+  },
+  "FC Köln": {
+   "a": [
+    7,
+    0,
+    3,
+    4,
+    6,
+    13
+   ],
+   "ab": [
+    {
+     "g": 2,
+     "m": 8,
+     "n": "Ragnar Ache",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 9,
+     "n": "Jan Thielmann",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 8,
+     "n": "Joël Schmied",
+     "p": "D",
+     "r": "2027-01-10",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 8,
+     "n": "Alessio Castro-Montes",
+     "p": "M",
+     "r": "2027-01-10",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 12,
+     "n": "Marvin Schwäbe",
+     "p": "G",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 5,
+     "n": "Ellyes Skhiri",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Imad Rondić",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "LDWLWD",
+   "h": [
+    7,
+    4,
+    2,
+    1,
+    16,
+    7
+   ],
+   "sz": 29,
+   "v": 154.1
+  },
+  "Freiburg": {
+   "a": [
+    6,
+    4,
+    1,
+    1,
+    11,
+    6
+   ],
+   "ab": [
+    {
+     "g": 2,
+     "m": 11,
+     "n": "Derry Scherhant",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "WWDDWW",
+   "h": [
+    8,
+    5,
+    2,
+    1,
+    19,
+    9
+   ],
+   "sz": 27,
+   "v": 211.4
+  },
+  "Hamburger SV": {
+   "a": [
+    8,
+    2,
+    1,
+    5,
+    7,
+    19
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Mario Vušković",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 13,
+     "n": "Daniel Heuer Fernandes",
+     "p": "G",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 5,
+     "n": "Kofi Amoako",
+     "p": "M",
+     "r": "2027-01-10",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 10,
+     "n": "Warmed Omari",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 3,
+     "m": 6,
+     "n": "Miro Muheim",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 5,
+     "n": "Nicolai Remberg",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Bilal Nadir",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "WLDWLD",
+   "h": [
+    6,
+    3,
+    1,
+    2,
+    7,
+    10
+   ],
+   "sz": 28,
+   "v": 152.95
+  },
+  "Hoffenheim": {
+   "a": [
+    7,
+    2,
+    1,
+    4,
+    11,
+    12
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Nathan De Cat",
+     "p": "M",
+     "r": "2027-01-10",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 6,
+     "n": "Bernardo",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Valentin Gendrey",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 4,
+     "n": "Albian Hajdari",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "WLLDWW",
+   "h": [
+    7,
+    4,
+    0,
+    3,
+    14,
+    13
+   ],
+   "sz": 28,
+   "v": 285.95
+  },
+  "Mainz 05": {
+   "a": [
+    6,
+    4,
+    0,
+    2,
+    15,
+    11
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Dominik Kohr",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 4,
+     "m": 13,
+     "n": "Anthony Caci",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 10,
+     "n": "Silvan Widmer",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 13,
+     "n": "Kaishu Sano",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 11,
+     "n": "Kacper Potulski",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "LLWWLD",
+   "h": [
+    8,
+    1,
+    2,
+    5,
+    12,
+    19
+   ],
+   "sz": 26,
+   "v": 164.2
+  },
+  "Mönchengladbach": {
+   "a": [
+    8,
+    1,
+    1,
+    6,
+    10,
+    23
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 2,
+     "n": "Fritz Fleck",
+     "p": "M",
+     "r": "2027-01-10",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 8,
+     "n": "Lukas Ullrich",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "LLDLDL",
+   "h": [
+    6,
+    0,
+    2,
+    4,
+    9,
+    13
+   ],
+   "sz": 30,
+   "v": 138.55
+  },
+  "Paderborn": {
+   "a": [
+    7,
+    0,
+    3,
+    4,
+    4,
+    13
+   ],
+   "ab": [
+    {
+     "g": 5,
+     "m": 14,
+     "n": "Stefano Marino",
+     "p": "F",
+     "r": "2027-01-13",
+     "y": "S"
+    },
+    {
+     "g": 0,
+     "m": 13,
+     "n": "Mattes Hansen",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 12,
+     "n": "Laurin Curda",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "DLWLLL",
+   "h": [
+    7,
+    3,
+    1,
+    3,
+    15,
+    11
+   ],
+   "sz": 32,
+   "v": 48.38
+  },
+  "RB Leipzig": {
+   "a": [
+    7,
+    2,
+    1,
+    4,
+    12,
+    18
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Lukas Klostermann",
+     "p": "D",
+     "r": "",
+     "y": "S"
+    },
+    {
+     "g": 3,
+     "m": 10,
+     "n": "Ridle Baku",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 1,
+     "m": 7,
+     "n": "Andrija Maksimović",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Assan Ouédraogo",
+     "p": "M",
+     "r": "2027-01-10",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 10,
+     "n": "Nicolas Seiwald",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Marc Guiu",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "WWDLLW",
+   "h": [
+    7,
+    6,
+    0,
+    1,
+    26,
+    5
+   ],
+   "sz": 30,
+   "v": 492.95
+  },
+  "Schalke 04": {
+   "a": [
+    7,
+    2,
+    1,
+    4,
+    9,
+    17
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 11,
+     "n": "Vitalie Becker",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 10,
+     "n": "Dejan Ljubičić",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 1,
+     "m": 5,
+     "n": "Adrian Gantenbein",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 10,
+     "n": "Eric Ebimbe",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Bryan Lasme",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 1,
+     "m": 6,
+     "n": "Maximilian Wöber",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "LDLLWW",
+   "h": [
+    7,
+    1,
+    3,
+    3,
+    2,
+    5
+   ],
+   "sz": 27,
+   "v": 70.13
+  },
+  "Stuttgart": {
+   "a": [
+    8,
+    2,
+    1,
+    5,
+    11,
+    17
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 11,
+     "n": "Angelo Stiller",
+     "p": "M",
+     "r": "2027-01-12",
+     "y": "S"
+    },
+    {
+     "g": 1,
+     "m": 11,
+     "n": "Jeff Chabot",
+     "p": "D",
+     "r": "2027-01-10",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 11,
+     "n": "Ramon Hendriks",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "WDDLWL",
+   "h": [
+    6,
+    3,
+    1,
+    2,
+    11,
+    8
+   ],
+   "sz": 30,
+   "v": 385.95
+  },
+  "Union Berlin": {
+   "a": [
+    6,
+    0,
+    1,
+    5,
+    3,
+    18
+   ],
+   "ab": [
+    {
+     "g": 0,
+     "m": 8,
+     "n": "Derrick Köhn",
+     "p": "D",
+     "r": "2027-01-10",
+     "y": "S"
+    },
+    {
+     "g": 0,
+     "m": 6,
+     "n": "Felix Uduokhai",
+     "p": "D",
+     "r": "2027-01-10",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 10,
+     "n": "Rani Khedira",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 3,
+     "n": "Josip Juranović",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 1,
+     "n": "Robert Skov",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "co": [
+    "Jess Thorup",
+    "2026-11-30"
+   ],
+   "f": "LLLLLL",
+   "h": [
+    8,
+    1,
+    3,
+    4,
+    9,
+    19
+   ],
+   "sz": 30,
+   "v": 115.78
+  },
+  "Werder Bremen": {
+   "a": [
+    7,
+    1,
+    2,
+    4,
+    8,
+    14
+   ],
+   "ab": [
+    {
+     "g": 1,
+     "m": 13,
+     "n": "Marco Friedl",
+     "p": "D",
+     "r": "2027-01-10",
+     "y": "S"
+    },
+    {
+     "g": 1,
+     "m": 8,
+     "n": "Mitchell Weiser",
+     "p": "D",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 12,
+     "n": "Olivier Deman",
+     "p": "M",
+     "r": "",
+     "y": "C"
+    },
+    {
+     "g": 0,
+     "m": 3,
+     "n": "Salim Musah",
+     "p": "F",
+     "r": "",
+     "y": "C"
+    }
+   ],
+   "f": "LWDLLL",
+   "h": [
+    7,
+    4,
+    2,
+    1,
+    17,
+    11
+   ],
+   "sz": 32,
+   "v": 122.08
+  }
+ },
+ "tmAt": "2026-12-24",
+ "tmSrc": "SoccerStats, Football Web Pages, Sportsgambler, Transfermarkt",
+ "tmV": "€",
+ "updatedAt": "2026-12-24T15:45:00Z"
+}
