@@ -1,0 +1,52 @@
+name: Perbarui data dan terbitkan
+
+on:
+  schedule:
+    # 10.17 dan 17.17 WIB setiap hari
+    - cron: '17 3,10 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: perbarui
+  cancel-in-progress: false
+
+jobs:
+  perbarui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Ambil data terbaru
+        env:
+          FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
+        run: |
+          node robot.js
+          if [ -f dist/GAGAL ]; then mv dist/GAGAL GAGAL; fi
+      - name: Simpan data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "Perbarui data" && git pull --rebase origin main && git push origin HEAD:main)
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v5
+      - name: Beri tahu bila semua sumber gagal
+        run: test ! -f GAGAL
