@@ -1,5 +1,5 @@
 {
- "asOf": "21 Des 2026",
+ "asOf": "27 Des 2026",
  "fx": [
   {
    "a": "Leeds United",
@@ -635,19 +635,79 @@
    "a": "Aston Villa",
    "t": "2026-12-21T20:00:00Z",
    "s": "0-2"
+  },
+  {
+   "h": "Aston Villa",
+   "a": "Leeds United",
+   "t": "2026-12-26T12:30:00Z",
+   "s": "2-0"
+  },
+  {
+   "h": "Everton",
+   "a": "Sunderland",
+   "t": "2026-12-26T15:00:00Z",
+   "s": "0-2"
+  },
+  {
+   "h": "Fulham",
+   "a": "Brighton",
+   "t": "2026-12-26T15:00:00Z",
+   "s": "0-4"
+  },
+  {
+   "h": "Ipswich Town",
+   "a": "Brentford",
+   "t": "2026-12-26T15:00:00Z",
+   "s": "0-0"
+  },
+  {
+   "h": "Tottenham Hotspur",
+   "a": "Bournemouth",
+   "t": "2026-12-26T15:00:00Z",
+   "s": "1-0"
+  },
+  {
+   "h": "Hull City",
+   "a": "Liverpool",
+   "t": "2026-12-26T17:30:00Z",
+   "s": "1-1"
+  },
+  {
+   "h": "Newcastle United",
+   "a": "Manchester City",
+   "t": "2026-12-26T20:00:00Z",
+   "s": "1-2"
+  },
+  {
+   "h": "Coventry City",
+   "a": "Chelsea",
+   "t": "2026-12-27T14:00:00Z",
+   "s": "1-3"
+  },
+  {
+   "h": "Manchester United",
+   "a": "Nottingham Forest",
+   "t": "2026-12-27T16:30:00Z",
+   "s": "2-0"
+  },
+  {
+   "h": "Crystal Palace",
+   "a": "Arsenal",
+   "t": "2026-12-27T19:00:00Z",
+   "s": "1-1"
   }
  ],
  "src": "football-data.co.uk",
- "teams": "Arsenal,16,28,14\nManchester City,16,32,21\nBrighton,16,32,11\nLiverpool,16,23,16\nLeeds United,16,22,12\nAston Villa,16,29,23\nBrentford,16,29,17\nNewcastle United,16,25,21\nHull City,16,22,16\nBournemouth,16,22,22\nChelsea,16,30,29\nTottenham Hotspur,16,17,17\nEverton,16,18,23\nNottingham Forest,16,17,21\nCoventry City,16,17,34\nSunderland,16,14,25\nFulham,16,15,23\nCrystal Palace,16,22,38\nIpswich Town,16,18,35\nManchester United,16,21,35",
+ "teams": "Arsenal,17,29,15\nManchester City,17,34,22\nBrighton,17,36,11\nLiverpool,17,24,17\nAston Villa,17,31,23\nLeeds United,17,22,14\nBrentford,17,29,17\nChelsea,17,33,30\nHull City,17,23,17\nNewcastle United,17,26,23\nBournemouth,17,22,23\nTottenham Hotspur,17,18,17\nEverton,17,18,25\nNottingham Forest,17,17,23\nSunderland,17,16,25\nCoventry City,17,18,37\nManchester United,17,23,35\nCrystal Palace,17,23,39\nFulham,17,15,27\nIpswich Town,17,18,35",
  "tm": {
   "Arsenal": {
    "a": [
-    8,
-    4,
-    3,
-    1,
     9,
-    7
+    4,
+    4,
+    1,
+    10,
+    8
    ],
    "ab": [
     {
@@ -659,7 +719,7 @@
      "y": "C"
     }
    ],
-   "f": "DDDDWW",
+   "f": "DDDWWD",
    "h": [
     8,
     7,
@@ -668,7 +728,7 @@
     19,
     7
    ],
-   "last": "2026-12-20",
+   "last": "2026-12-27",
    "sz": 29,
    "v": 1440
   },
@@ -707,27 +767,27 @@
      "y": "C"
     }
    ],
-   "f": "DDWDWW",
+   "f": "DWDWWW",
    "h": [
-    8,
-    2,
+    9,
+    3,
     4,
     2,
-    11,
+    13,
     11
    ],
-   "last": "2026-12-21",
+   "last": "2026-12-26",
    "sz": 27,
    "v": 538.3
   },
   "Bournemouth": {
    "a": [
-    7,
+    8,
     3,
     1,
-    3,
+    4,
     12,
-    15
+    16
    ],
    "ab": [
     {
@@ -755,7 +815,7 @@
      "y": "C"
     }
    ],
-   "f": "WWDLLD",
+   "f": "WDLLDL",
    "h": [
     9,
     3,
@@ -764,15 +824,15 @@
     10,
     7
    ],
-   "last": "2026-12-19",
+   "last": "2026-12-26",
    "sz": 29,
    "v": 574.35
   },
   "Brentford": {
    "a": [
-    7,
+    8,
     2,
-    4,
+    5,
     1,
     12,
     8
@@ -827,7 +887,7 @@
      "y": "C"
     }
    ],
-   "f": "WWDDWL",
+   "f": "WDDWLD",
    "h": [
     9,
     4,
@@ -836,17 +896,17 @@
     17,
     9
    ],
-   "last": "2026-12-19",
+   "last": "2026-12-26",
    "sz": 30,
    "v": 586.8
   },
   "Brighton": {
    "a": [
-    8,
-    3,
+    9,
+    4,
     2,
     3,
-    11,
+    15,
     8
    ],
    "ab": [
@@ -875,7 +935,7 @@
      "y": "C"
     }
    ],
-   "f": "LLDDWW",
+   "f": "LDDWWW",
    "h": [
     8,
     6,
@@ -884,18 +944,18 @@
     21,
     3
    ],
-   "last": "2026-12-20",
+   "last": "2026-12-26",
    "sz": 32,
    "v": 589.9
   },
   "Chelsea": {
    "a": [
-    7,
-    2,
+    8,
+    3,
     1,
     4,
-    11,
-    14
+    14,
+    15
    ],
    "ab": [
     {
@@ -939,7 +999,7 @@
      "y": "C"
     }
    ],
-   "f": "LLWWDL",
+   "f": "LWWDLW",
    "h": [
     9,
     5,
@@ -948,7 +1008,7 @@
     19,
     15
    ],
-   "last": "2026-12-21",
+   "last": "2026-12-27",
    "sz": 34,
    "v": 1250
   },
@@ -971,16 +1031,16 @@
      "y": "C"
     }
    ],
-   "f": "WLWLLD",
+   "f": "LWLLDL",
    "h": [
-    8,
+    9,
     4,
     0,
-    4,
-    12,
-    17
+    5,
+    13,
+    20
    ],
-   "last": "2026-12-19",
+   "last": "2026-12-27",
    "sz": 31,
    "v": 295.15
   },
@@ -1063,16 +1123,16 @@
     "Thomas Frank",
     "2026-11-16"
    ],
-   "f": "LLLDWD",
+   "f": "LLDWDD",
    "h": [
-    7,
+    8,
     2,
-    0,
+    1,
     5,
-    11,
-    17
+    12,
+    18
    ],
-   "last": "2026-12-20",
+   "last": "2026-12-27",
    "sz": 30,
    "v": 538.4
   },
@@ -1103,16 +1163,16 @@
      "y": "C"
     }
    ],
-   "f": "LDLDLL",
+   "f": "DLDLLL",
    "h": [
-    7,
+    8,
     3,
     3,
-    1,
+    2,
     11,
-    8
+    10
    ],
-   "last": "2026-12-20",
+   "last": "2026-12-26",
    "sz": 23,
    "v": 465.1
   },
@@ -1175,16 +1235,16 @@
      "y": "C"
     }
    ],
-   "f": "DLDDLL",
+   "f": "LDDLLL",
    "h": [
-    7,
+    8,
     1,
     2,
-    4,
+    5,
     8,
-    12
+    16
    ],
-   "last": "2026-12-19",
+   "last": "2026-12-26",
    "sz": 24,
    "v": 348.8
   },
@@ -1263,16 +1323,16 @@
      "y": "C"
     }
    ],
-   "f": "WWDWWL",
+   "f": "WDWWLD",
    "h": [
-    8,
+    9,
     3,
-    5,
+    6,
     0,
-    12,
-    6
+    13,
+    7
    ],
-   "last": "2026-12-19",
+   "last": "2026-12-26",
    "sz": 31,
    "v": 159.3
   },
@@ -1323,27 +1383,27 @@
     "",
     "2026-12-20"
    ],
-   "f": "LDLLLL",
+   "f": "DLLLLD",
    "h": [
-    7,
+    8,
     2,
-    2,
+    3,
     3,
     8,
     12
    ],
-   "last": "2026-12-20",
+   "last": "2026-12-26",
    "sz": 29,
    "v": 323.15
   },
   "Leeds United": {
    "a": [
-    8,
+    9,
     2,
     3,
-    3,
+    4,
     7,
-    8
+    10
    ],
    "ab": [
     {
@@ -1371,7 +1431,7 @@
      "y": "C"
     }
    ],
-   "f": "WWLWDW",
+   "f": "WLWDWL",
    "h": [
     8,
     5,
@@ -1380,18 +1440,18 @@
     15,
     4
    ],
-   "last": "2026-12-19",
+   "last": "2026-12-26",
    "sz": 24,
    "v": 396.55
   },
   "Liverpool": {
    "a": [
-    7,
+    8,
     4,
-    2,
+    3,
     1,
-    11,
-    8
+    12,
+    9
    ],
    "ab": [
     {
@@ -1419,7 +1479,7 @@
      "y": "C"
     }
    ],
-   "f": "WDWLDW",
+   "f": "DWLDWD",
    "h": [
     9,
     4,
@@ -1428,18 +1488,18 @@
     12,
     8
    ],
-   "last": "2026-12-19",
+   "last": "2026-12-26",
    "sz": 28,
    "v": 1050
   },
   "Manchester City": {
    "a": [
-    7,
-    3,
+    8,
+    4,
     2,
     2,
-    13,
-    9
+    15,
+    10
    ],
    "ab": [
     {
@@ -1451,7 +1511,7 @@
      "y": "C"
     }
    ],
-   "f": "DDWDDW",
+   "f": "DWDDWW",
    "h": [
     9,
     6,
@@ -1460,7 +1520,7 @@
     19,
     12
    ],
-   "last": "2026-12-19",
+   "last": "2026-12-26",
    "sz": 27,
    "v": 1330
   },
@@ -1527,16 +1587,16 @@
     "Mauricio Pochettino",
     "2026-11-18"
    ],
-   "f": "LLLWLL",
+   "f": "LLWLLW",
    "h": [
-    7,
-    2,
+    8,
+    3,
     2,
     3,
-    13,
+    15,
     16
    ],
-   "last": "2026-12-20",
+   "last": "2026-12-27",
    "sz": 30,
    "v": 924.3
   },
@@ -1591,27 +1651,27 @@
      "y": "C"
     }
    ],
-   "f": "DWWLWW",
+   "f": "WWLWWL",
    "h": [
-    8,
+    9,
     2,
     3,
-    3,
-    10,
-    11
+    4,
+    11,
+    13
    ],
-   "last": "2026-12-19",
+   "last": "2026-12-26",
    "sz": 28,
    "v": 626.1
   },
   "Nottingham Forest": {
    "a": [
-    8,
+    9,
     1,
     4,
-    3,
+    4,
     9,
-    14
+    16
    ],
    "ab": [
     {
@@ -1655,7 +1715,7 @@
      "y": "C"
     }
    ],
-   "f": "LWDDDW",
+   "f": "WDDDWL",
    "h": [
     8,
     3,
@@ -1664,17 +1724,17 @@
     8,
     7
    ],
-   "last": "2026-12-20",
+   "last": "2026-12-27",
    "sz": 28,
    "v": 538.5
   },
   "Sunderland": {
    "a": [
-    8,
-    1,
+    9,
+    2,
     2,
     5,
-    8,
+    10,
     15
    ],
    "ab": [
@@ -1751,7 +1811,7 @@
      "y": "C"
     }
    ],
-   "f": "DLLWDD",
+   "f": "LLWDDW",
    "h": [
     8,
     2,
@@ -1760,7 +1820,7 @@
     6,
     10
    ],
-   "last": "2026-12-20",
+   "last": "2026-12-26",
    "sz": 28,
    "v": 393.88
   },
@@ -1791,24 +1851,24 @@
      "y": "C"
     }
    ],
-   "f": "WWDDLL",
+   "f": "WDDLLW",
    "h": [
-    8,
-    3,
+    9,
+    4,
     3,
     2,
-    11,
+    12,
     8
    ],
-   "last": "2026-12-19",
+   "last": "2026-12-26",
    "sz": 30,
    "v": 849.5
   }
  },
  "tmAt": "2026-12-24",
- "tmSrc": "Football Web Pages, Sportsgambler, Transfermarkt. Skor, form, dan catatan kandang otomatis dari football-data.co.uk sampai 21 Des 2026",
+ "tmSrc": "Football Web Pages, Sportsgambler, Transfermarkt. Skor, form, dan catatan kandang otomatis dari football-data.co.uk sampai 27 Des 2026",
  "tmV": "€",
- "updatedAt": "2026-12-28T10:59:47Z",
+ "updatedAt": "2026-12-29T05:05:12Z",
  "tmSrc0": "Football Web Pages, Sportsgambler, Transfermarkt",
  "odD": {
   "Aston Villa|Leeds United": "2026-12-26",
