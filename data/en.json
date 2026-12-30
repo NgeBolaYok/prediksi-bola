@@ -100,6 +100,56 @@
     68.7
    ],
    "t": "2026-12-27T19:00:00Z"
+  },
+  {
+   "h": "Hull City",
+   "a": "Leeds United",
+   "t": "2026-12-29T19:30:00Z"
+  },
+  {
+   "h": "Tottenham Hotspur",
+   "a": "Brighton",
+   "t": "2026-12-29T19:30:00Z"
+  },
+  {
+   "h": "Everton",
+   "a": "Manchester City",
+   "t": "2026-12-29T20:15:00Z"
+  },
+  {
+   "h": "Coventry City",
+   "a": "Brentford",
+   "t": "2026-12-30T19:30:00Z"
+  },
+  {
+   "h": "Crystal Palace",
+   "a": "Bournemouth",
+   "t": "2026-12-30T19:30:00Z"
+  },
+  {
+   "h": "Fulham",
+   "a": "Arsenal",
+   "t": "2026-12-30T19:30:00Z"
+  },
+  {
+   "h": "Manchester United",
+   "a": "Sunderland",
+   "t": "2026-12-30T19:30:00Z"
+  },
+  {
+   "h": "Newcastle United",
+   "a": "Nottingham Forest",
+   "t": "2026-12-30T19:30:00Z"
+  },
+  {
+   "h": "Aston Villa",
+   "a": "Liverpool",
+   "t": "2026-12-30T20:15:00Z"
+  },
+  {
+   "h": "Ipswich Town",
+   "a": "Chelsea",
+   "t": "2026-12-30T20:15:00Z"
   }
  ],
  "od": {
@@ -152,6 +202,41 @@
    2.22,
    3.5,
    3.02
+  ],
+  "Coventry City|Brentford": [
+   4.19,
+   3.93,
+   1.75
+  ],
+  "Crystal Palace|Bournemouth": [
+   3.46,
+   3.69,
+   1.98
+  ],
+  "Fulham|Arsenal": [
+   6.32,
+   4.36,
+   1.47
+  ],
+  "Manchester United|Sunderland": [
+   1.55,
+   4.29,
+   5.36
+  ],
+  "Newcastle United|Nottingham Forest": [
+   2.07,
+   3.49,
+   3.38
+  ],
+  "Aston Villa|Liverpool": [
+   2.52,
+   3.79,
+   2.47
+  ],
+  "Ipswich Town|Chelsea": [
+   4.96,
+   4.18,
+   1.61
   ]
  },
  "odAt": "2026-12-24",
@@ -1868,7 +1953,7 @@
  "tmAt": "2026-12-24",
  "tmSrc": "Football Web Pages, Sportsgambler, Transfermarkt. Skor, form, dan catatan kandang otomatis dari football-data.co.uk sampai 27 Des 2026",
  "tmV": "€",
- "updatedAt": "2026-12-29T10:57:22Z",
+ "updatedAt": "2026-12-30T03:59:08Z",
  "tmSrc0": "Football Web Pages, Sportsgambler, Transfermarkt",
  "odD": {
   "Aston Villa|Leeds United": "2026-12-26",
@@ -1880,6 +1965,13 @@
   "Newcastle United|Manchester City": "2026-12-26",
   "Coventry City|Chelsea": "2026-12-26",
   "Manchester United|Nottingham Forest": "2026-12-26",
-  "Crystal Palace|Arsenal": "2026-12-26"
+  "Crystal Palace|Arsenal": "2026-12-26",
+  "Coventry City|Brentford": "2026-12-30",
+  "Crystal Palace|Bournemouth": "2026-12-30",
+  "Fulham|Arsenal": "2026-12-30",
+  "Manchester United|Sunderland": "2026-12-30",
+  "Newcastle United|Nottingham Forest": "2026-12-30",
+  "Aston Villa|Liverpool": "2026-12-30",
+  "Ipswich Town|Chelsea": "2026-12-30"
  }
 }
