@@ -150,6 +150,56 @@
    "h": "Ipswich Town",
    "a": "Chelsea",
    "t": "2026-12-30T20:15:00Z"
+  },
+  {
+   "h": "Leeds United",
+   "a": "Everton",
+   "t": "2027-01-01T20:00:00Z"
+  },
+  {
+   "h": "Brighton",
+   "a": "Manchester United",
+   "t": "2027-01-02T12:30:00Z"
+  },
+  {
+   "h": "Arsenal",
+   "a": "Ipswich Town",
+   "t": "2027-01-02T15:00:00Z"
+  },
+  {
+   "h": "Brentford",
+   "a": "Crystal Palace",
+   "t": "2027-01-02T15:00:00Z"
+  },
+  {
+   "h": "Liverpool",
+   "a": "Coventry City",
+   "t": "2027-01-02T15:00:00Z"
+  },
+  {
+   "h": "Nottingham Forest",
+   "a": "Fulham",
+   "t": "2027-01-02T15:00:00Z"
+  },
+  {
+   "h": "Sunderland",
+   "a": "Hull City",
+   "t": "2027-01-02T15:00:00Z"
+  },
+  {
+   "h": "Bournemouth",
+   "a": "Aston Villa",
+   "t": "2027-01-02T17:30:00Z"
+  },
+  {
+   "h": "Chelsea",
+   "a": "Newcastle United",
+   "t": "2027-01-03T14:00:00Z"
+  },
+  {
+   "h": "Manchester City",
+   "a": "Tottenham Hotspur",
+   "t": "2027-01-03T16:30:00Z"
   }
  ],
  "od": {
@@ -237,6 +287,56 @@
    4.96,
    4.18,
    1.61
+  ],
+  "Leeds United|Everton": [
+   1.79,
+   3.5,
+   4.5
+  ],
+  "Brighton|Manchester United": [
+   1.8,
+   3.97,
+   3.87
+  ],
+  "Arsenal|Ipswich Town": [
+   1.16,
+   7.61,
+   14.19
+  ],
+  "Brentford|Crystal Palace": [
+   1.58,
+   4.29,
+   5.06
+  ],
+  "Liverpool|Coventry City": [
+   1.22,
+   6.6,
+   10.23
+  ],
+  "Nottingham Forest|Fulham": [
+   1.88,
+   3.49,
+   4.06
+  ],
+  "Sunderland|Hull City": [
+   1.99,
+   3.28,
+   3.84
+  ],
+  "Bournemouth|Aston Villa": [
+   2.26,
+   3.63,
+   2.88
+  ],
+  "Chelsea|Newcastle United": [
+   1.76,
+   3.96,
+   4.11
+  ],
+  "Manchester City|Tottenham Hotspur": [
+   1.65,
+   4.14,
+   4.59
   ]
  },
  "odAt": "2026-12-24",
@@ -2013,7 +2113,7 @@
  "tmAt": "2026-12-24",
  "tmSrc": "Football Web Pages, Sportsgambler, Transfermarkt. Skor, form, dan catatan kandang otomatis dari football-data.co.uk sampai 30 Des 2026",
  "tmV": "€",
- "updatedAt": "2026-12-31T10:54:48Z",
+ "updatedAt": "2027-01-01T03:59:50Z",
  "tmSrc0": "Football Web Pages, Sportsgambler, Transfermarkt",
  "odD": {
   "Aston Villa|Leeds United": "2026-12-26",
@@ -2032,6 +2132,16 @@
   "Manchester United|Sunderland": "2026-12-30",
   "Newcastle United|Nottingham Forest": "2026-12-30",
   "Aston Villa|Liverpool": "2026-12-30",
-  "Ipswich Town|Chelsea": "2026-12-30"
+  "Ipswich Town|Chelsea": "2026-12-30",
+  "Leeds United|Everton": "2027-01-01",
+  "Brighton|Manchester United": "2027-01-01",
+  "Arsenal|Ipswich Town": "2027-01-01",
+  "Brentford|Crystal Palace": "2027-01-01",
+  "Liverpool|Coventry City": "2027-01-01",
+  "Nottingham Forest|Fulham": "2027-01-01",
+  "Sunderland|Hull City": "2027-01-01",
+  "Bournemouth|Aston Villa": "2027-01-01",
+  "Chelsea|Newcastle United": "2027-01-01",
+  "Manchester City|Tottenham Hotspur": "2027-01-01"
  }
 }

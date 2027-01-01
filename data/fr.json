@@ -4,91 +4,46 @@
   {
    "a": "Marseille",
    "h": "Brest",
-   "p": [
-    36.1,
-    26.8,
-    37.1
-   ],
    "t": "2027-01-02T16:00:00Z"
   },
   {
    "a": "Auxerre",
    "h": "Lorient",
-   "p": [
-    55.1,
-    25.3,
-    19.6
-   ],
    "t": "2027-01-02T20:00:00Z"
   },
   {
    "a": "Nice",
    "h": "Monaco",
-   "p": [
-    48.4,
-    25.5,
-    26.1
-   ],
    "t": "2027-01-02T20:00:00Z"
   },
   {
    "a": "Angers",
    "h": "Toulouse",
-   "p": [
-    64.5,
-    20,
-    15.5
-   ],
    "t": "2027-01-02T20:00:00Z"
   },
   {
    "a": "Rennes",
    "h": "Troyes",
-   "p": [
-    26.6,
-    24.8,
-    48.6
-   ],
    "t": "2027-01-02T20:00:00Z"
   },
   {
    "a": "Lyon",
    "h": "Le Mans",
-   "p": [
-    24,
-    26.6,
-    49.4
-   ],
    "t": "2027-01-03T14:00:00Z"
   },
   {
    "a": "Strasbourg",
    "h": "Lille",
-   "p": [
-    48.7,
-    26.7,
-    24.6
-   ],
    "t": "2027-01-03T16:15:00Z"
   },
   {
    "a": "Le Havre",
    "h": "Paris FC",
-   "p": [
-    70.9,
-    17.2,
-    11.9
-   ],
    "t": "2027-01-03T16:15:00Z"
   },
   {
    "a": "Paris Saint-Germain",
    "h": "Lens",
-   "p": [
-    20,
-    20.7,
-    59.3
-   ],
    "t": "2027-01-03T19:45:00Z"
   },
   {
@@ -104,29 +59,29 @@
  ],
  "od": {
   "Brest|Marseille": [
-   2.6,
-   3.6,
-   2.6
+   2.68,
+   3.54,
+   2.43
   ],
   "Le Mans|Lyon": [
-   4,
-   3.55,
-   1.95
+   3.7,
+   3.46,
+   1.96
   ],
   "Lens|Paris Saint-Germain": [
    4.75,
-   4.5,
-   1.62
+   4.4,
+   1.58
   ],
   "Lille|Strasbourg": [
-   1.98,
-   3.5,
-   4
+   1.91,
+   3.49,
+   3.84
   ],
   "Lorient|Auxerre": [
-   1.75,
-   3.8,
-   5
+   1.69,
+   3.65,
+   5.03
   ],
   "Marseille|Lille": [
    2.3,
@@ -134,24 +89,24 @@
    3
   ],
   "Monaco|Nice": [
-   1.95,
-   3.75,
-   3.7
+   1.92,
+   3.7,
+   3.59
   ],
   "Paris FC|Le Havre": [
-   1.37,
-   5.4,
-   8.5
+   1.33,
+   5.22,
+   8.11
   ],
   "Toulouse|Angers": [
-   1.51,
-   4.5,
-   6
+   1.46,
+   4.44,
+   6.17
   ],
   "Troyes|Rennes": [
-   3.6,
-   3.9,
-   1.95
+   3.43,
+   3.75,
+   1.96
   ]
  },
  "odAt": "2026-12-24",
@@ -1473,7 +1428,17 @@
  "tmAt": "2026-12-24",
  "tmSrc": "SoccerStats, Football Web Pages, Foot-actu, Transfermarkt. Skor, form, dan catatan kandang otomatis dari football-data.co.uk sampai 13 Des 2026",
  "tmV": "€",
- "updatedAt": "2026-12-31T10:54:48Z",
+ "updatedAt": "2027-01-01T03:59:50Z",
  "tmSrc0": "SoccerStats, Football Web Pages, Foot-actu, Transfermarkt",
- "odD": {}
+ "odD": {
+  "Brest|Marseille": "2027-01-01",
+  "Lorient|Auxerre": "2027-01-01",
+  "Monaco|Nice": "2027-01-01",
+  "Toulouse|Angers": "2027-01-01",
+  "Troyes|Rennes": "2027-01-01",
+  "Le Mans|Lyon": "2027-01-01",
+  "Lille|Strasbourg": "2027-01-01",
+  "Paris FC|Le Havre": "2027-01-01",
+  "Lens|Paris Saint-Germain": "2027-01-01"
+ }
 }
